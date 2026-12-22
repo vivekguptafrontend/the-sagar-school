@@ -1,0 +1,85 @@
+.videoSection {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: self-end;
+  justify-content: center;
+  height: clamp(390px, 56vw, 945px);
+  overflow: hidden;
+  color: var(--text-color-white);
+  text-align: center;
+  background: url("/assets/images/school-campus.png") center 54% / cover no-repeat;
+}
+
+.videoBackground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videoLabel {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: clamp(24px, 5.5vw, 56px);
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 400;
+  display: none;
+}
+
+.videoContent {
+  z-index: 1;
+  width: min(92%, 900px);
+  padding-bottom: clamp(40px, 4.63vw, 80px);
+  position: relative;
+  margin: 0 auto;
+}
+
+.videoContent h2 {
+  margin: 0;
+  font-family: var(--second-family);
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.videoContent p {
+  margin: 14px 0 22px;
+  font-family: var(--font-family);
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.6;
+  display: none;
+}
+
+.videoContent a {
+  display: inline-flex;
+  border-radius: 35px;
+  width: clamp(280px, 22vw, 324px);
+  height: clamp(50px, 4vw,71px);
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  background: #fbf9d7;
+  font-family: var(--font-family);
+  font-weight: 500;
+   font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 105%;
+  text-align: center;
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+  text-shadow: none;
+  margin-top: 30px;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.videoContent a:hover {
+  transform: translateY(-2px);
+  background: var(--theme-main-color);
+  color: var(--text-color-white);
+}

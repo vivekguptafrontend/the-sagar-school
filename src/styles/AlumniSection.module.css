@@ -1,0 +1,217 @@
+.alumni {
+  min-height: clamp(650px, 56vw, 1018px);
+  display: grid;
+  grid-template-columns: minmax(250px, 0.95fr) minmax(400px, 1.35fr);
+  gap: clamp(40px, 8vw, 130px);
+  align-items: stretch;
+  padding: 0px 0 0px 10.2%;
+  overflow: hidden;
+  background: #fbf3ee;
+  color: #161211;
+}
+
+.alumniCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 35px 0 70px;
+}
+
+.alumniCopy h2 {
+  max-width: clamp(320px, 26vw, 460px);
+  margin: 0;
+  font-family: var(--second-family);
+  font-size: clamp(64px, 8vw, 130px);
+  font-weight: 400;
+  line-height: 102%;
+}
+
+.alumniCopy p {
+  max-width: clamp(280px, 20vw, 391px);
+  margin: 16px 0 0;
+  font-family: var(--second-family);
+  font-size: clamp(16px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 105%;
+}
+
+.alumniLink {
+  width: clamp(280px, 22vw, 336px);
+height: clamp(56px, 5vw, 86px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #a3153a;
+  color: var(--text-color-white);
+  text-transform: uppercase;
+  transition: background 180ms ease, transform 180ms ease;
+  font-family: var(--font-family);
+font-weight: 700;
+ font-size: clamp(16px, 1.4vw, 23px);
+line-height: 105%;
+}
+
+.alumniLink:hover {
+  background: #bd1b48;
+  transform: translateY(-2px);
+}
+
+.alumniLink span {
+  font-size: clamp(14px, 0.926vw, 16px);
+}
+
+.alumniGallery {
+  height: clamp(650px, 56vw, 1018px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  overflow: hidden;
+}
+
+.alumniColumn {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: max-content;
+  min-width: 0;
+}
+
+.alumniColumnUp {
+  animation: alumniMoveUp 32s linear infinite;
+}
+
+.alumniColumnDown {
+  animation: alumniMoveDown 36s linear infinite;
+}
+
+.alumniImageGroup {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.alumniCard {
+  position: relative;
+  border-radius: 72px;
+  height: clamp(350px, 29vw, 472px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #e4d7cc;
+}
+
+/* .alumniCard::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 106, 170, 0.72));
+} */
+
+.alumniCard img {
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.alumniCard:hover img {
+  transform: scale(1.04);
+}
+
+@keyframes alumniMoveUp {
+  to {
+    transform: translateY(calc(-50% - 7px));
+  }
+}
+
+@keyframes alumniMoveDown {
+  from {
+    transform: translateY(calc(-50% - 7px));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .alumniColumnUp,
+  .alumniColumnDown {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .alumni {
+    min-height: auto;
+    grid-template-columns: minmax(190px, 0.75fr) minmax(0, 1.25fr);
+    gap: 28px;
+    padding: 24px 5%;
+  }
+
+  .alumniCopy h2 {
+    font-size: clamp(52px, 7vw, 68px);
+  }
+
+  .alumniGallery {
+    height: 460px;
+    gap: 10px;
+  }
+
+  .alumniColumn,
+  .alumniImageGroup {
+    gap: 14px;
+  }
+
+  .alumniCard {
+    height: 220px;
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .alumni {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 34px 22px 24px;
+  }
+
+  .alumniCopy {
+    min-height: 210px;
+    padding: 0;
+  }
+
+  .alumniCopy h2 {
+    font-size: clamp(34px, 3.356vw, 58px);
+  }
+
+  .alumniCopy p {
+    margin-top: 12px;
+    font-size: clamp(12px, 0.81vw, 14px);
+  }
+
+  .alumniLink {
+    min-height: 42px;
+  }
+
+  .alumniGallery {
+    height: 400px;
+    gap: 9px;
+  }
+
+  .alumniColumn,
+  .alumniImageGroup {
+    gap: 14px;
+  }
+
+  .alumniCard {
+    height: 190px;
+    border-radius: 22px;
+  }
+}
