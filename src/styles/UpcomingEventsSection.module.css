@@ -1,0 +1,172 @@
+.upcomingEvents {
+  display: grid;
+  min-height: clamp(450px, 44vw, 653px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.9fr);
+  background: #f7f7e9;
+  color: #141414;
+}
+
+.upcomingEventImage {
+  position: relative;
+  min-height: clamp(450px, 44vw, 653px);
+  overflow: hidden;
+  background: #f7f7e9;
+  animation: eventFadeIn 450ms ease both;
+}
+
+.upcomingEventImage img {
+  object-fit: cover;
+}
+
+.upcomingEventContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(36px, 5vw, 75px) clamp(60px, 6.5vw, 110px);
+  animation: eventFadeIn 450ms ease both;
+}
+
+.upcomingEventLabel {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: clamp(16px, 1.39vw, 20px);
+  line-height: 159%;
+  letter-spacing: -0.02em;
+  margin-bottom: 0;
+}
+
+.upcomingEventContent h2 {
+  max-width: 668px;
+  margin: 0;
+  font-family: var(--second-family);
+  font-size: clamp(40px, 4.63vw, 80px);
+  font-weight: 700;
+  line-height: 105%;
+  letter-spacing: -0.02em;
+}
+
+.upcomingEventContent>p {
+  max-width: 668px;
+  margin: 10px 0 45px;
+  font-family: var(--second-family);
+  font-size: clamp(18px, 1.62vw, 25px);
+  font-weight: 400;
+  line-height: 159%;
+  letter-spacing: -0.02em;
+}
+
+.upcomingEventMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom:45px;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: clamp(16px, 1.24vw, 20px);
+  line-height: 159%;
+  letter-spacing: -0.02em;
+}
+
+.upcomingEventMeta span {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 7px;
+}
+
+.upcomingEventMeta span+span {
+  padding-left: 12px;
+  border-left: 1px solid #a00027;
+}
+
+.upcomingEventMeta svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: #a00027;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.upcomingEventLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 35px;
+  width: clamp(280px, 20vw, 312px);
+  height: clamp(56px, 4vw, 69px);
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  background: var(--theme-main-color);
+  color: var(--text-color-white);
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 105%;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.upcomingEventLink:hover {
+  transform: translateY(-2px);
+  background: #7c001e;
+}
+
+@keyframes eventFadeIn {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .upcomingEventImage,
+  .upcomingEventContent {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .upcomingEvents {
+    grid-template-columns: 1fr;
+    width: calc(100% - 28px);
+  }
+
+  .upcomingEventImage {
+    min-height: 0;
+    aspect-ratio: 1.2;
+  }
+
+  .upcomingEventContent {
+    padding: 28px 24px;
+  }
+
+  .upcomingEventContent h2 {
+    font-size: clamp(30px, 8vw, 34px);
+  }
+
+  .upcomingEventMeta {
+    gap: 8px;
+  }
+
+  .upcomingEventLink {
+    width: 100%;
+    max-width: 380px;
+    height: 64px;
+    font-size: 18px;
+  }
+
+  .upcomingEventMeta span+span {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

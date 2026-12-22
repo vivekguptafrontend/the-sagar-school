@@ -1,0 +1,93 @@
+.recognition {
+  width: 100%;
+  background: #a00027;
+  color: var(--text-color-white);
+}
+
+.recognitionInner {
+  width: min(1540px, 90%);
+  min-height: 287px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.85fr;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.recognitionTitle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 36px 14px 0;
+  font-size: clamp(36px, 2.4vw, 60px);
+ font-family: var(--font3);
+font-weight: 400;
+line-height: 105%;
+color: #fff;
+}
+
+.recognitionBadge {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 26px;
+  position: relative;
+  
+}
+.recognitionBadge::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 146px;
+  width: 3px;
+  background: #fff;
+}
+
+.recognitionBadge img {
+  display: block;
+  width: min(100%, 290px);
+  height: auto;
+}
+
+@media (max-width: 900px) {
+
+  .recognitionInner {
+    width: 90%;
+  }
+
+  .recognitionBadge {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .recognitionInner {
+    width: calc(100% - 44px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 0;
+  }
+
+  .recognitionTitle {
+    grid-column: 1 / -1;
+    padding: 16px 0;
+    font-size: clamp(18px, 1.505vw, 26px);
+  }
+
+  .recognitionBadge {
+    min-height: 74px;
+    padding: 4px 12px;
+  }
+
+  .recognitionBadge:nth-child(2) {
+    border-left: 0;
+  }
+
+  .recognitionBadge img {
+    width: min(100%, 145px);
+  }
+}

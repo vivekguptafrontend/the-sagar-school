@@ -1,0 +1,269 @@
+.journeySection {
+  position: relative;
+  background: #fbf4ee;
+}
+
+.journeySticky {
+  position: relative;
+  height: 100vh;
+  min-height: 990px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  overflow: hidden;
+}
+
+.journeyImage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fbf4ee;
+}
+
+.journeyImageSlide {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.journeyImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.journeyContent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 95px clamp(30px, 4vw, 70px);
+  color: #201b1a;
+}
+
+.journeyContent h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: clamp(46px, 5vw, 80px);
+  font-family: var(--font3);
+  font-weight: 700;
+  line-height: 105%;
+}
+
+.journeyContent h2 em {
+  color: var(--theme-main-color);
+}
+
+.journeyTimeline {
+  position: relative;
+  height: min(64vh, 570px);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.4vh, 16px);
+  margin: 3.5vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journeyTimeline::before {
+  position: absolute;
+  top: 24px;
+  bottom: 30px;
+  left: 16px;
+  width: 2px;
+  background: #a00027;
+  content: "";
+}
+
+.journeyTimeline li {
+  z-index: 1;
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.journeyEntry {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(90px, 0.66fr) 1px minmax(150px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 26px);
+  padding: 25px 0;
+  border: 0;
+  background: transparent;
+  color: #201b1a;
+  text-align: left;
+  cursor: pointer;
+}
+.journeyTimeline li:first-child .journeyEntry{
+  padding-top: 0;
+}
+.journeyEntry:focus-visible {
+  outline: 2px solid #a00027;
+  outline-offset: 3px;
+}
+
+.journeyMarker {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #a00027;
+  border-radius: 50%;
+  background: #fbf3ee;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.journeyYear {
+  font-size: clamp(46px, 4vw, 70px);
+  font-style: italic;
+ font-family: var(--font5);
+font-weight: 400;
+font-style: italic;
+line-height: 102%;
+color: var(--theme-text-color);
+  transition: font-weight 180ms ease;
+}
+
+.journeyDivider {
+  width: 2px;
+  height: 73px;
+  background: #a00027;
+}
+
+.journeyDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.journeyDetails strong {
+ font-family: var(--font-family);
+font-weight: 600;
+font-size: clamp(14px, 1.3vw, 20px);
+line-height: 102%;
+  text-transform: uppercase;
+}
+
+.journeyDetails>span {
+ font-family: var(--font-family);
+font-weight: 400;
+font-size: clamp(13px, 1.2vw, 15px);
+line-height: 145%;
+}
+
+.activeJourneyEntry .journeyMarker {
+  background: #a00027;
+  transform: scale(1.08);
+}
+
+.activeJourneyEntry .journeyYear {
+  font-weight: 700;
+}
+
+.activeJourneyEntry .journeyDetails strong {
+  color: #a00027;
+}
+
+@media (max-width: 900px) {
+
+  .journeySticky {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .journeyContent {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .journeyContent h2 {
+    font-size: clamp(34px, 5vw, 44px);
+  }
+
+  .journeyTimeline {
+    height: min(66vh, 540px);
+    min-height: 400px;
+    gap: clamp(8px, 1.3vh, 12px);
+  }
+
+  .journeyEntry {
+    grid-template-columns: 32px minmax(78px, 0.6fr) 1px minmax(112px, 1fr);
+    gap: 12px;
+  }
+
+  .journeyYear {
+    font-size: clamp(25px, 3.4vw, 32px);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .journeySticky {
+    height: 100svh;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(170px, 30vh) 1fr;
+  }
+
+  .journeyImage img {
+    object-position: center 38%;
+  }
+
+  .journeyContent {
+    min-height: 0;
+    padding: 14px 20px 16px;
+  }
+
+  .journeyContent h2 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+
+  .journeyTimeline {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .journeyTimeline::before {
+    top: 12px;
+    bottom: 12px;
+    left: 6px;
+  }
+
+  .journeyEntry {
+    grid-template-columns: 32px 66px 1px minmax(0, 1fr);
+    gap: 9px;
+    padding: 3px 0;
+  }
+
+  .journeyMarker {
+    width: 13px;
+    height: 13px;
+  }
+
+  .journeyYear {
+    font-size: clamp(20px, 5.2vw, 26px);
+  }
+
+  .journeyDivider {
+    height: 30px;
+  }
+
+  .journeyDetails {
+    gap: 3px;
+  }
+
+  .journeyDetails strong {
+    font-size: 8px;
+  }
+
+  .journeyDetails>span {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 8px;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}

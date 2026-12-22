@@ -1,0 +1,322 @@
+.scrollGallerySection {
+  position: relative;
+  height: 250vh;
+  background: var(--text-color-white);
+}
+
+.scrollGalleryStage {
+  position: relative;
+  height: 100vh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--text-color-white);
+}
+
+.scrollGalleryCards {
+  position: absolute;
+  inset: 0;
+}
+
+.scrollGalleryCard {
+  position: absolute;
+  z-index: 1;
+  width: clamp(74px, 10.822vw, 187px);
+  height: clamp(84px, 12.269vw, 212px);
+  margin: 0;
+  overflow: visible;
+  border-radius: clamp(22px, 2.546vw, 44px);
+  background: #e8e4df;
+  will-change: transform;
+}
+
+.scrollGalleryCard:nth-child(1) {
+  top: 23%;
+  left: 6.5%;
+}
+
+.scrollGalleryCard:nth-child(2) {
+  top: 12%;
+  left: 23%;
+}
+
+.scrollGalleryCard:nth-child(3) {
+  top: 15%;
+  left: 40.4%;
+}
+
+.scrollGalleryCard:nth-child(4) {
+  top: 11%;
+  left: 59.2%;
+}
+
+.scrollGalleryCard:nth-child(5) {
+  top: 15%;
+  right: 12%;
+}
+
+.scrollGalleryCard:nth-child(6) {
+  bottom: 18%;
+  left: 12%;
+}
+
+.scrollGalleryCard:nth-child(7) {
+  bottom: 10.5%;
+  left: 31.2%;
+}
+
+.scrollGalleryCard:nth-child(8) {
+  bottom: 15%;
+  left: 48.1%;
+}
+
+.scrollGalleryCard:nth-child(9) {
+  bottom: 8.3%;
+  left: 65%;
+}
+
+.scrollGalleryCard:nth-child(10) {
+  right: 12%;
+  bottom: 25.6%;
+}
+
+.scrollGalleryImageButton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.scrollGalleryImageButton img {
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.scrollGalleryCard:hover .scrollGalleryImageButton img, .scrollGalleryImageButton:focus-visible img {
+  transform: scale(1.06);
+}
+
+.scrollGalleryVisit {
+  position: absolute;
+  z-index: 2;
+  top: -30px;
+  left: 50%;
+  width: clamp(120px, 13.02vw, 225px);
+  height: 47px;
+  transform: translateX(-50%);
+  border-radius: 24px;
+  padding: 7px 4px;
+  background: var(--theme-main-color);
+  color: var(--text-color-white);
+  font-family: var(--font3);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 1.16vw, 20px);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.scrollGalleryVisit span{
+  margin-left: 5px;
+}
+
+.scrollGalleryCard:hover,
+.scrollGalleryCard:focus-within {
+  z-index: 3;
+  background: #fff;
+  color: var(--theme-main-color);
+}
+
+.scrollGalleryCard:hover .scrollGalleryVisit, .scrollGalleryCard:focus-within .scrollGalleryVisit {
+  opacity: 1;
+}
+
+.scrollGalleryCenter {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(58%, 837px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.scrollGalleryMessage {
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.scrollGalleryCenter p {
+  margin: 0 0 20px;
+  font-family: var(--second-family);
+  font-size: clamp(18px, 2.2vw, 36px);
+font-weight: 400;
+line-height: 113%;
+text-align: center;
+color: #000;
+}
+
+.scrollGalleryCenter em {
+ font-weight: 700;
+font-style: italic;
+color: #8d0000;
+}
+
+.scrollGalleryAction {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #c91d48;
+  color: var(--text-color-white);
+  font-family: var(--second-family);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.scrollGalleryBrand {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(160, 0, 39, 0.36), transparent 42%),
+    #050505;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scrollGalleryBrandLogo {
+  width: min(72vw, 520px);
+  transform: scale(0.12);
+  transform-origin: center center;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.scrollGalleryBrandLogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: none) {
+  .scrollGalleryVisit {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .scrollGallerySection {
+    height: 205vh;
+  }
+
+  .scrollGalleryStage {
+    min-height: 480px;
+  }
+
+  .scrollGalleryCard {
+    width: clamp(52px, 14vw, 74px);
+    height: clamp(59px, 15.93vw, 84px);
+    border-radius: clamp(14px, 2.546vw, 22px);
+  }
+
+  .scrollGalleryCard:nth-child(1) {
+    top: 20%;
+    left: 2%;
+  }
+
+  .scrollGalleryCard:nth-child(2) {
+    top: 9%;
+    left: 22%;
+  }
+
+  .scrollGalleryCard:nth-child(3) {
+    top: 10%;
+    left: 41%;
+  }
+
+  .scrollGalleryCard:nth-child(4) {
+    top: 9%;
+    right: 22%;
+  }
+
+  .scrollGalleryCard:nth-child(5) {
+    top: 20%;
+    right: 2%;
+  }
+
+  .scrollGalleryCard:nth-child(6) {
+    bottom: 20%;
+    left: 2%;
+  }
+
+  .scrollGalleryCard:nth-child(7) {
+    bottom: 9%;
+    left: 22%;
+  }
+
+  .scrollGalleryCard:nth-child(8) {
+    bottom: 4%;
+    left: 41%;
+  }
+
+  .scrollGalleryCard:nth-child(9) {
+    right: 22%;
+    bottom: 9%;
+  }
+
+  .scrollGalleryCard:nth-child(10) {
+    right: 2%;
+    bottom: 20%;
+  }
+
+  .scrollGalleryCenter {
+    width: min(84%, 480px);
+  }
+
+  .scrollGalleryCenter p {
+    font-size: clamp(17px, 4vw, 20px);
+  }
+
+  .scrollGalleryVisit {
+    top: -24px;
+    width: 120px;
+    height: 30px;
+    border-radius: 15px;
+    padding: 4px;
+    font-size: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scrollGallerySection {
+    height: 100vh;
+  }
+
+  .scrollGalleryStage {
+    position: relative;
+  }
+
+  .scrollGalleryImageButton img, .scrollGalleryVisit, .scrollGalleryAction {
+    transition: none;
+  }
+}

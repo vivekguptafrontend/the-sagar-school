@@ -1,0 +1,147 @@
+.schoolLifeSection {
+  overflow: hidden;
+  background: var(--text-color-white);
+  color: #141414;
+  padding-bottom: clamp(120px, 11vw, 190px);
+}
+
+.schoolLifeTitle {
+  margin: clamp(56px, 5.38vw, 93px) clamp(28px, 5.67vw, 98px)
+    clamp(56px, 4.52vw, 78px);
+  font-size: clamp(48px, 3.4vw,60px);
+  font-family: var(--second-family);
+  font-weight: 400;
+  line-height: 113%;
+}
+
+.schoolLifeTitle span {
+  display: block;
+}
+
+.schoolLifeTitle span em {
+  font-weight: 700;
+}
+
+.schoolLifeViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.schoolLifeViewport+.schoolLifeViewport {
+  margin-top: 14px;
+}
+
+.schoolLifeTrack {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.schoolLifeTrackRight {
+  animation: schoolLifeToRight 48s linear infinite;
+}
+
+.schoolLifeTrackLeft {
+  animation: schoolLifeToLeft 48s linear infinite;
+}
+
+.schoolLifeGroup {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 32px 16px;
+  padding-right: 14px;
+}
+
+.schoolLifeCard {
+  position: relative;
+  flex: 0 0 clamp(175px, 25vw, 483px);
+  height: clamp(210px, 29vw, 510px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 47px;
+  background: #e8e4df;
+}
+
+.schoolLifeCard img {
+  object-fit: cover;
+}
+
+.schoolLifeCardWide {
+  flex-basis: clamp(280px, 25vw, 483px);
+}
+
+.schoolLifeStat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: baseline;
+  padding: clamp(20px, 3vw, 34px);
+  background: linear-gradient(120.26deg, #5e0012 14.52%, #c62242 76.83%);
+  color: var(--text-color-white);
+}
+
+.schoolLifeStat strong {
+  font-family: var(--third-family);
+  font-size: clamp(60px, 8vw, 150px);
+  font-weight: 900;
+  line-height: 99%;
+  text-align: left;
+  color: #fff;
+}
+
+.schoolLifeStat span {
+  margin-top: 10px;
+  font-family: var(--font-family);
+  font-size: clamp(16px, 2vw, 25px);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 99%;
+  text-align: left;
+  color: #fff;
+}
+.schoolLifeCardWide.schoolLifeStat strong{
+  font-size: clamp(24px, 2.2vw, 40px);
+line-height: 129%;
+letter-spacing: -0.02em;
+}
+.schoolLifeStat p {
+  margin: 10px 0 0;
+  font-family: var(--second-family);
+  font-size: clamp(16px, 2vw, 20px);
+ font-family: var(--font5);
+font-weight: 400;
+line-height: 129%;
+letter-spacing: -0.02em;
+color: #fff;
+}
+
+@keyframes schoolLifeToRight {
+  from {
+    transform: translateX(-33.333%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes schoolLifeToLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .schoolLifeTrack {
+    animation: none;
+  }
+
+  .schoolLifeGroup[aria-hidden="true"] {
+    display: none;
+  }
+}

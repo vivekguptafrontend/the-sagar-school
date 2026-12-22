@@ -1,0 +1,219 @@
+.campusSection {
+  padding: 75px 24px;
+  background: var(--text-color-white);
+  color: #141414;
+}
+
+.campusHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+  align-items: start;
+  gap: 36px;
+  margin-bottom: 50px;
+}
+
+.campusHeading h2 {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: clamp(28px, 2.604vw, 45px);
+  line-height: 113%;
+  text-transform: uppercase;
+  color: var(--text-color-black);
+}
+
+.campusHeading h2 span {
+  display: block;
+  font-style: italic;
+}
+
+.campusHeading h2 strong {
+  font-weight: 600;
+  color: var(--theme-text-color);
+}
+
+.campusHeading>p {
+  max-width: 519px;
+  margin: 3px 0 0;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(16px, 1.157vw, 20px);
+  line-height: 113%;
+  color: var(--text-color-black);
+}
+
+.campusMap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 2.2;
+  min-height: 300px;
+  overflow: hidden;
+  background: #263d2b;
+}
+
+.campusMapImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.campusMapShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(8, 15, 12, 0.24);
+  pointer-events: none;
+}
+
+.campusHotspot {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: clamp(55px, 4.688vw, 81px);
+  height: clamp(55px, 4.688vw, 81px);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--theme-text-color);
+  color: var(--text-color-white);
+  cursor: pointer;
+  font-family: var(--font4);
+  font-weight: 400;
+  border: 0;
+  font-size: clamp(24px, 2.315vw, 40px);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.campusHotspot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  width: clamp(72px, 5.729vw, 99px);
+  left: 50%;
+  z-index: -1;
+  top: 50%;
+  height: clamp(72px, 5.729vw, 99px);
+  transform: translate(-50%, -50%);
+  background: rgba(198, 34, 66, 0.48);
+}
+
+.campusHotspot:hover,
+.campusHotspot:focus-visible,
+.campusHotspotActive {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--text-color-white);
+  color: var(--text-color-black);
+}
+
+.campusHotspot:hover:after {
+  background: rgba(255, 255, 255, 0.53);
+}
+
+.campusInfoCard {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(14px, 5vw, 56px);
+  width: clamp(280px, 27.083vw, 468px);
+  padding: clamp(36px, 3.472vw, 60px) clamp(16px, 1.157vw, 20px)
+    clamp(16px, 1.157vw, 20px);
+  transform: translateY(-50%);
+  border-radius: clamp(24px, 2.604vw, 45px);
+  background: #fbf6eb;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+  color: #171313;
+  animation: campusCardReveal 220ms ease both;
+}
+
+.campusInfoCard h3 {
+  max-width: 92%;
+  margin: 0 0 5px;
+  font-family: var(--font-family);
+  font-size: clamp(18px, 1.736vw, 30px);
+  font-weight: 700;
+  line-height: 99%;
+  letter-spacing: -0.02em;
+  color: var(--text-color-black);
+}
+
+.campusInfoCard p {
+  margin: 0 0 24px;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: clamp(13px, 0.926vw, 12px);
+  line-height: 176%;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.campusInfoClose {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  display: grid;
+  width: clamp(24px, 1.736vw, 30px);
+  height: clamp(24px, 1.736vw, 30px);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(160, 0, 39, 0.1);
+  color: #a00027;
+  cursor: pointer;
+  font-size: clamp(16px, 1.042vw, 18px);
+}
+
+.campusInfoImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.604vw, 45px);
+  background: #e8e4df;
+  box-shadow: 2px 0 13px 0 rgba(255, 255, 255, 0.25);
+}
+
+.campusInfoImage img {
+  object-fit: cover;
+}
+
+@keyframes campusCardReveal {
+  from {
+    opacity: 0;
+    transform: translate(10px, -50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (max-width: 700px) {
+  .campusHeading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .campusHeading>p {
+    max-width: 420px;
+  }
+
+  .campusMap {
+    aspect-ratio: 1.25;
+    min-height: 300px;
+  }
+
+  .campusInfoCard {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    width: min(300px, calc(100% - 24px));
+    transform: none;
+    padding: 16px 12px 12px;
+  }
+}
