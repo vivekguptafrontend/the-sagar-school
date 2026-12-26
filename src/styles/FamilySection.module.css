@@ -75,10 +75,12 @@ color: #fff;
   overflow: hidden;
   background: #e6ddd6;
   animation: familyFadeIn 500ms ease both;
+  border-radius: 0 42px 42px 0;
 }
 
 .familyImage img {
   object-fit: cover;
+  border-radius: 0 42px 42px 0;
 }
 
 .familyDots {

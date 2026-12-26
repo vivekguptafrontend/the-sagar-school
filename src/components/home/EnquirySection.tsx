@@ -1,13 +1,55 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "../../styles/EnquirySection.module.css";
 import { appConst } from "@/constants/appConst";
 import ClassDropdown from "./ClassDropdown";
 
 export default function EnquirySection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
   const [submitStatus, setSubmitStatus] =
     useState<"idle" | "sending" | "success" | "error">("idle");
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const intro = introRef.current;
+
+    if (
+      !section ||
+      !intro ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      const elements = intro.querySelectorAll<HTMLElement>(
+        "h2, p, .contactDetails",
+      );
+
+      gsap.set(elements, { opacity: 0, y: 36 });
+      gsap.to(elements, {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          end: "top 25%",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, section);
+
+    return () => context.revert();
+  }, []);
 
   const handleEnquiry = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,8 +75,8 @@ export default function EnquirySection() {
   };
 
   return (
-    <section className={styles.enquiry} id="enquire">
-      <div className={styles.enquiryIntro}>
+    <section className={styles.enquiry} id="enquire" ref={sectionRef}>
+      <div className={styles.enquiryIntro} ref={introRef}>
         <span className={styles.sectionKicker}>{appConst.enquiry.kicker}</span>
         <h2>{appConst.enquiry.titleFirstLine}<br />{appConst.enquiry.titleSecondLine}</h2>
         <p>{appConst.enquiry.description}</p>

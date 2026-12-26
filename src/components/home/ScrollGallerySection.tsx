@@ -18,6 +18,7 @@ export default function ScrollGallerySection() {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const centerMessageRef = useRef<HTMLDivElement>(null);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
   const brandRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -26,12 +27,14 @@ export default function ScrollGallerySection() {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const centerMessage = centerMessageRef.current;
+    const quote = quoteRef.current;
     const brand = brandRef.current;
     const logo = logoRef.current;
     if (
       !section ||
       !stage ||
       !centerMessage ||
+      !quote ||
       !brand ||
       !logo ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -53,6 +56,47 @@ export default function ScrollGallerySection() {
         },
       });
 
+      const cards = cardRefs.current.filter(
+        (card): card is HTMLElement => card !== null,
+      );
+
+      gsap.set([...cards, quote], {
+        opacity: 0,
+        y: 28,
+      });
+      timeline.to(
+        cards,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          stagger: 0.04,
+          ease: "power2.out",
+        },
+        0,
+      );
+      timeline.fromTo(
+        quote,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          ease: "power2.out",
+        },
+        0.18,
+      );
+      timeline.to(
+        quote,
+        {
+          opacity: 0,
+          y: -70,
+          duration: 0.28,
+          ease: "none",
+        },
+        1,
+      );
+
       cardRefs.current.forEach((card) => {
         if (!card) return;
 
@@ -66,25 +110,14 @@ export default function ScrollGallerySection() {
             ease: "none",
             duration: 0.58,
           },
-          0,
+          0.75,
         );
       });
 
       timeline.to(
-        centerMessage,
-        {
-          autoAlpha: 0,
-          scale: 2.4,
-          transformOrigin: "center center",
-          ease: "none",
-          duration: 0.32,
-        },
-        0.32,
-      );
-      timeline.to(
         brand,
         { autoAlpha: 1, duration: 0.18, ease: "none" },
-        0.62,
+        0.82,
       );
       timeline.to(
         logo,
@@ -95,12 +128,12 @@ export default function ScrollGallerySection() {
           ease: "power2.out",
           duration: 0.3,
         },
-        0.72,
+        0.92,
       );
       timeline.to(
         logo,
         { autoAlpha: 1, scale: 1, duration: 0.48, ease: "none" },
-        1.02,
+        1.22,
       );
     }, section);
 
@@ -145,7 +178,7 @@ export default function ScrollGallerySection() {
             className={styles.scrollGalleryMessage}
             ref={centerMessageRef}
           >
-            <p>
+            <p ref={quoteRef}>
               {gallery.quoteLead} <em>{gallery.quoteEmphasis}</em>
               {gallery.quoteEnd}
             </p>

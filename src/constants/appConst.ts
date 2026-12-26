@@ -8,7 +8,12 @@ export const appConst = {
     enquire: "Enquire",
     menuLabel: "Toggle navigation",
     about: "About",
+    academics: "Academics",
+    lifeAtSagar: "Life at Sagar",
+    results: "Results & Outcomes",
     admissions: "Admissions",
+    admissionsAndFees: "Admissions & Fees",
+    contact: "Contact",
     campus: "Campus",
   },
   banner: {
@@ -362,7 +367,7 @@ export const appConst = {
     quoteEmphasis: "confident, inquisitive, and independent",
     quoteEnd:
       ", while also embracing the virtues of excellence, discipline, and respect.",
-    logoImage: "/assets/images/school-logo.png",
+    logoImage: "/assets/images/logo-w.png",
     logoAlt: "The Sagar School emblem and wordmark",
     visit: "Visit campus",
     openImage: "Open gallery image",
@@ -396,16 +401,16 @@ export const appConst = {
         alt: "Portrait of a community member",
       },
       {
-        src: "/assets/images/alumni-portrait-4.jpg",
-        alt: "Portrait of a community member",
+        src: "/assets/images/campusMapImage.png ",
+        alt: "Aerial view of The Sagar School campus",
       },
         {
         src: "/assets/images/alumni-portrait-5.jpg",
         alt: "Alumni community portrait",
       },
       {
-        src: "/assets/images/campusMapImage.png",
-        alt: "Aerial view of The Sagar School campus",
+        src: "/assets/images/alumni-portrait-4.jpg",
+        alt: "Portrait of a community member",
       },
     ],
   },

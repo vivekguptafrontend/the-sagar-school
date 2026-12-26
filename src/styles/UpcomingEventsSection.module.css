@@ -16,6 +16,7 @@
 
 .upcomingEventImage img {
   object-fit: cover;
+  border-radius: 42px;
 }
 
 .upcomingEventContent {
@@ -39,7 +40,7 @@
   max-width: 668px;
   margin: 0;
   font-family: var(--second-family);
-  font-size: clamp(40px, 4.63vw, 80px);
+  font-size: clamp(40px, 4.63vw, 72px);
   font-weight: 700;
   line-height: 105%;
   letter-spacing: -0.02em;
@@ -49,7 +50,7 @@
   max-width: 668px;
   margin: 10px 0 45px;
   font-family: var(--second-family);
-  font-size: clamp(18px, 1.62vw, 25px);
+  font-size: clamp(18px, 1.62vw, 24px);
   font-weight: 400;
   line-height: 159%;
   letter-spacing: -0.02em;
@@ -63,7 +64,7 @@
   margin-bottom:45px;
   font-family: var(--font-family);
   font-weight: 600;
-  font-size: clamp(16px, 1.24vw, 20px);
+  font-size: clamp(16px, 1.24vw, 18px);
   line-height: 159%;
   letter-spacing: -0.02em;
 }
@@ -81,8 +82,8 @@
 }
 
 .upcomingEventMeta svg {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   fill: none;
   stroke: #a00027;
   stroke-linecap: round;
@@ -95,8 +96,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 35px;
-  width: clamp(280px, 20vw, 312px);
-  height: clamp(56px, 4vw, 69px);
+  width: clamp(210px, 18.056vw, 280px);
+  height: clamp(56px, 3.993vw, 60px);
   align-items: center;
   gap: 10px;
   padding: 0 22px;
@@ -104,8 +105,7 @@
   color: var(--text-color-white);
   font-family: var(--font-family);
   font-weight: 700;
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 105%;
+  font-size: clamp(14px, 1.2vw, 16px);
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;

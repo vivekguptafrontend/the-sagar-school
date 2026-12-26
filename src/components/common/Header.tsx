@@ -8,6 +8,7 @@ import { appConst } from "@/constants/appConst";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerSticky, setHeaderSticky] = useState(false);
   const closeMenu = () => {
     if (menuOpen) setMenuOpen(false);
   };
@@ -29,9 +30,19 @@ export default function Header() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    const updateHeader = () => setHeaderSticky(window.scrollY > 80);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
     <>
-      <header className={styles.header}>
+      <header
+        className={`${styles.header} ${headerSticky ? styles.headerSticky : ""}`}
+      >
         <Link className={styles.brand} href="/" aria-label={appConst.school.homeLabel}>
           <Image
             className={styles.logo}
@@ -46,6 +57,15 @@ export default function Header() {
         <p className={styles.established}>
           {appConst.school.established}
         </p>
+
+        <nav className={styles.desktopNav} aria-label="Primary navigation">
+          <Link href="/#about">{appConst.header.about}</Link>
+          <Link href="/#affiliations-title">{appConst.header.academics}</Link>
+          <Link href="/#life-at-school-title">{appConst.header.lifeAtSagar}</Link>
+          <Link href="/#recognition">{appConst.header.results}</Link>
+          <Link href="/#enquire">{appConst.header.admissionsAndFees}</Link>
+          <Link href="/#enquire">{appConst.header.contact}</Link>
+        </nav>
 
         <button
           className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`}
@@ -70,9 +90,13 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!menuOpen}
       >
+
         <Link href="/#about" onClick={closeMenu}>{appConst.header.about}</Link>
-        <Link href="/#enquire" onClick={closeMenu}>{appConst.header.admissions}</Link>
-        <Link href="/#campus-map-title" onClick={closeMenu}>{appConst.header.campus}</Link>
+          <Link href="/#affiliations-title" onClick={closeMenu}>{appConst.header.academics}</Link>
+          <Link href="/#life-at-school-title" onClick={closeMenu}>{appConst.header.lifeAtSagar}</Link>
+          <Link href="/#recognition" onClick={closeMenu}>{appConst.header.results}</Link>
+          <Link href="/#enquire" onClick={closeMenu}>{appConst.header.admissionsAndFees}</Link>
+          <Link href="/#enquire" onClick={closeMenu}>{appConst.header.contact}</Link>
         <Link href="/#enquire" onClick={closeMenu}>{appConst.header.enquire}</Link>
       </nav>
     </>

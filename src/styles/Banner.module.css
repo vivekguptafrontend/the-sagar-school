@@ -16,8 +16,8 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(44px, 5.787vw, 70px);
-  height: clamp(180px, 18.692vw, 280px);
+  width: clamp(44px, 5.787vw, 60px);
+  height: clamp(180px, 18.692vw, 240px);
   display: grid;
   place-items: center;
   background: var(--theme-text-color);
@@ -31,7 +31,7 @@
   display: block;
   font-family: var(--font-family);
   font-weight: 700;
-  font-size: clamp(18px, 1.505vw, 20px);
+  font-size: clamp(16px, 1.273vw, 18px);
   line-height: 113%;
   text-transform: uppercase;
   color: var(--text-color-white);
@@ -165,7 +165,7 @@
   z-index: 4;
   left: 50%;
   top: 47%;
-  width: clamp(720px, 70vw, 1280px);
+  width:clamp(720px, 65vw, 1040px);
   transform: translate(-50%, -50%);
   text-align: center;
   animation: reveal 700ms ease both;
@@ -175,7 +175,7 @@
   margin: 0;
   font-family: var(--second-family);
   font-weight: 400;
-  font-size: clamp(42px, 7.523vw, 130px);
+  font-size: clamp(42px, 7.523vw, 98px);
   line-height: 99%;
   text-align: center;
   color: var(--text-color-white);
@@ -188,11 +188,11 @@
 }
 
 .heroContent p {
-  max-width: 565px;
+  max-width: 515px;
   margin: 45px auto 60px;
   font-family: var(--font3);
   font-weight: 400;
-  font-size: clamp(16px, 1.273vw, 22px);
+  font-size: clamp(16px, 1.273vw, 20px);
   line-height: 105%;
   text-align: center;
   color: var(--text-color-white);
@@ -205,16 +205,15 @@
 }
 
 .actions a {
-  width: clamp(210px, 18.056vw, 312px);
+  width: clamp(210px, 18.056vw, 280px);
   min-width: 0;
-  height: clamp(56px, 3.993vw, 69px);
+  height: clamp(56px, 3.993vw, 60px);
   display: inline-grid;
   place-items: center;
   border-radius: 999px;
   font-family: var(--font-family);
   font-weight: 500;
-  font-size: clamp(14px, 1.042vw, 18px);
-  line-height: 105%;
+  font-size: clamp(14px, 1.042vw, 16px);
   text-align: center;
   text-transform: uppercase;
   color: var(--text-color-white);
@@ -247,14 +246,14 @@
 .askButton {
  z-index: 50;
     background: var(--text-color-white);
-    height: clamp(32px, 4.375vw, 63px);
-    width: clamp(150px, 14vw, 203px);
+    height: clamp(32px, 4vw, 50px);
+    width: clamp(120px, 13vw, 160px);
     border-radius: 999px;
     gap: 8px;
     color:#000;
     font-family: var(--font-family);
     padding: 0 19px;
-    font-size: clamp(14px, 1.3vw, 20px);
+    font-size: clamp(14px, 1vw, 16px);
     display: flex;
     justify-content: center;
     font-weight:600;
