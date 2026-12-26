@@ -149,7 +149,7 @@ color: #fff;
 }
 
 @media (max-width: 600px) {
-
+.familyImage img ,.familyImage{  border-radius: 0px 0px 42px 45px;}
   .familySection {
     width: calc(100% - 44px);
     padding: 28px 0;

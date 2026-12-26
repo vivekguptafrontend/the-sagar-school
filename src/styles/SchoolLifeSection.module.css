@@ -146,3 +146,9 @@ color: #fff;
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+.schoolLifeTitle span {
+ display: inline;
+}
+}
