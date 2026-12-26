@@ -54,8 +54,8 @@
 }
 .lifeAtTab[aria-pressed="true"] {
     font-weight: 900;
-   transform: scale(1.2);
-    
+   /* transform: scale(1.2); */
+    font-size: clamp(16px, 2.39vw, 22px);
 }
 .lifeAtTab[aria-pressed="true"] .lifeAtTabDot {
   border-color: var(--text-color-white);
