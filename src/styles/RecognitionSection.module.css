@@ -81,7 +81,9 @@
 }
 
 @media (max-width: 600px) {
-
+.recognitionBadge::after {
+   height: 90px;
+}
   .recognitionInner {
     width: calc(100% - 44px);
     grid-template-columns: repeat(2, minmax(0, 1fr));

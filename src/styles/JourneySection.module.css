@@ -202,7 +202,9 @@ line-height: 145%;
 }
 
 @media (max-width: 600px) {
-
+.journeyImageSlide,.journeyImageSlide img{
+  border-radius: 0px 0px 42px 45px;
+}
   .journeySticky {
     height: 100svh;
     min-height: 0;

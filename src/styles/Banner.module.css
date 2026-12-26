@@ -293,7 +293,7 @@
   }
 
   .monthRail {
-    top: 160px;
+    top: 50%;
   }
 
   .heroContent {
@@ -318,29 +318,21 @@
   .hero::after {
     display: none;
   }
-
-  .monthRail {
-    top: 128px;
-  }
-
   .heroContent {
     top: 48%;
     width: calc(100% - 42px);
   }
-
   .heroContent h1 span {
     font-size: clamp(38px, 11.5vw, 54px);
   }
-
   .heroContent h1 em {
     margin-top: 8px;
     font-size: clamp(42px, 13vw, 62px);
   }
-
   .heroContent p {
     max-width: 330px;
     margin: 22px auto 26px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .actions {

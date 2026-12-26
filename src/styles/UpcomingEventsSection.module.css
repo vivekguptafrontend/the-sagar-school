@@ -138,16 +138,18 @@
 @media (max-width: 700px) {
   .upcomingEvents {
     grid-template-columns: 1fr;
-    width: calc(100% - 28px);
+    width: calc(100% - 0px);
   }
-
+.upcomingEventContent>p {
+  margin: 10px 0 28px;
+}
   .upcomingEventImage {
     min-height: 0;
     aspect-ratio: 1.2;
   }
 
   .upcomingEventContent {
-    padding: 28px 24px;
+    padding: 28px 20px;
   }
 
   .upcomingEventContent h2 {
@@ -156,17 +158,17 @@
 
   .upcomingEventMeta {
     gap: 8px;
+    margin-bottom: 28px;
   }
 
   .upcomingEventLink {
     width: 100%;
-    max-width: 380px;
-    height: 64px;
-    font-size: 18px;
+    max-width: 380px;;
   }
 
   .upcomingEventMeta span+span {
     padding-left: 0;
     border-left: 0;
   }
+
 }

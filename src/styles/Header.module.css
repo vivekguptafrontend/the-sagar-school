@@ -177,7 +177,7 @@ color: var(--background);
   }
 
   .headerSticky .menuButton span {
-    background: #940320;
+    background: #fff;
   }
 
   .menuButtonOpen span:nth-child(1) {
