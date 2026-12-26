@@ -64,8 +64,14 @@ export const appConst = {
       [
         {
           type: "image",
-          src: "/assets/images/family-slide-1.jpg",
+          src: "/assets/images/Alumni-12.jpg",
           alt: "Students learning together in a classroom",
+          size: "regular",
+        },
+         {
+          type: "image",
+          src: "/assets/images/Alumni-16.jpg",
+          alt: "Students collaborating as a group",
           size: "regular",
         },
         {
@@ -77,21 +83,22 @@ export const appConst = {
         },
         {
           type: "image",
-          src: "/assets/images/family-slide-2.jpg",
+          src: "/assets/images/Alumni-13.jpg",
           alt: "Student exploring a school library",
           size: "regular",
         },
         {
           type: "image",
-          src: "/assets/images/family-slide-3.jpg",
+          src: "/assets/images/Alumni-14.jpg",
           alt: "Students collaborating as a group",
           size: "regular",
         },
+       
       ],
       [
         {
           type: "image",
-          src: "/assets/images/family-slide-3.jpg",
+          src: "/assets/images/Alumni-09.jpg",
           alt: "Students collaborating as a group",
           size: "wide",
         },
@@ -105,13 +112,13 @@ export const appConst = {
         },
         {
           type: "image",
-          src: "/assets/images/family-slide-1.jpg",
+          src: "/assets/images/Alumni-11.jpg",
           alt: "Students learning together in a classroom",
           size: "regular",
         },
          {
           type: "image",
-          src: "/assets/images/family-slide-1.jpg",
+          src: "/assets/images/Alumni-08.jpg",
           alt: "Students learning together in a classroom",
           size: "regular",
         },
@@ -132,7 +139,7 @@ export const appConst = {
       },
       {
         label: "The creative side",
-        image: "/assets/images/life-at-tss-01.png",
+        image: "/assets/images/Alumni-13.jpg",
         imageAlt: "Students collaborating on a creative project",
         imagePosition: "center center",
       },
@@ -243,11 +250,11 @@ export const appConst = {
       "A global community of Sagarians, creating impact across diverse fields.",
     join: "Join the alumni community",
     images: [
-      { src: "/assets/images/Alumni-01.png", alt: "Alumni community portrait" },
-      { src: "/assets/images/Alumni-02.png", alt: "Alumni community portrait" },
-      { src: "/assets/images/Alumni-03.png", alt: "Alumni community portrait" },
-      { src: "/assets/images/Alumni-04.png", alt: "Alumni community portrait" },
-      { src: "/assets/images/Alumni-05.png", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-06.jpg", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-07.jpg", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-08.jpg", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-09.jpg", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-10.jpg", alt: "Alumni community portrait" },
     ],
   },
   family: {

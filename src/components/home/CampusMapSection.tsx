@@ -19,6 +19,7 @@ export default function CampusMapSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introductionRef = useRef<HTMLParagraphElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const mapImageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const heading = headingRef.current;
@@ -73,6 +74,184 @@ export default function CampusMapSection() {
     }, heading);
 
     return () => context.revert();
+  }, []);
+
+  useEffect(() => {
+    const sourceImage = mapImageRef.current;
+    const targetCard = document.querySelector<HTMLElement>(
+      '[data-gallery-card="8"]',
+    );
+    const targetImage = targetCard?.querySelector<HTMLImageElement>("img");
+
+    if (
+      !sourceImage ||
+      !targetCard ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const floatingImage = sourceImage.cloneNode(true) as HTMLImageElement;
+    floatingImage.alt = "";
+    floatingImage.setAttribute("aria-hidden", "true");
+    Object.assign(floatingImage.style, {
+      position: "fixed",
+      zIndex: "999",
+      objectFit: "cover",
+      pointerEvents: "none",
+      opacity: "0",
+      transform: "none",
+    });
+    document.body.append(floatingImage);
+    if (targetImage) {
+      targetImage.style.setProperty("opacity", "1", "important");
+      targetImage.style.setProperty("visibility", "visible", "important");
+    }
+    sourceImage.style.setProperty("opacity", "1", "important");
+
+    let startRect: DOMRect | null = sourceImage.getBoundingClientRect();
+    let settled = false;
+    let syncFrame: number | null = null;
+
+    const resetFloatingImage = () => {
+      settled = false;
+      if (syncFrame !== null) {
+        cancelAnimationFrame(syncFrame);
+        syncFrame = null;
+      }
+      document.body.append(floatingImage);
+      Object.assign(floatingImage.style, {
+        position: "fixed",
+        zIndex: "999",
+        opacity: "0",
+        visibility: "hidden",
+        borderRadius: "0",
+      });
+      sourceImage.style.setProperty("opacity", "1", "important");
+      if (targetImage) {
+        targetImage.style.setProperty("opacity", "1", "important");
+        targetImage.style.setProperty("visibility", "visible", "important");
+      }
+    };
+
+    const syncSettledRect = () => {
+      if (!settled) return;
+
+      const targetRect = targetCard.getBoundingClientRect();
+      Object.assign(floatingImage.style, {
+        left: `${targetRect.left}px`,
+        top: `${targetRect.top}px`,
+        width: `${targetRect.width}px`,
+        height: `${targetRect.height}px`,
+        borderRadius: getComputedStyle(targetCard).borderRadius,
+      });
+      syncFrame = requestAnimationFrame(syncSettledRect);
+    };
+
+    const setFloatingRect = (progress: number) => {
+      if (!startRect) return;
+
+      const targetRect = targetCard.getBoundingClientRect();
+      const interpolate = (start: number, end: number) =>
+        start + (end - start) * progress;
+
+      const left = interpolate(startRect.left, targetRect.left);
+      const top = interpolate(startRect.top, targetRect.top);
+      const width = interpolate(startRect.width, targetRect.width);
+      const height = interpolate(startRect.height, targetRect.height);
+      const stickyHeader = document.querySelector<HTMLElement>("body > header");
+      const headerRect = stickyHeader?.getBoundingClientRect();
+      const headerBottom =
+        stickyHeader && getComputedStyle(stickyHeader).position === "fixed"
+          ? headerRect?.bottom ?? 82
+          : 0;
+
+      floatingImage.style.left = `${left}px`;
+      floatingImage.style.top = `${Math.max(top, headerBottom)}px`;
+      floatingImage.style.width = `${width}px`;
+      floatingImage.style.height = `${height}px`;
+      floatingImage.style.opacity = progress > 0.01 ? "1" : "0";
+      floatingImage.style.visibility =
+        progress > 0.01 ? "visible" : "hidden";
+      floatingImage.style.borderRadius =
+        progress > 0.8 ? getComputedStyle(targetCard).borderRadius : "0";
+
+      if (
+        left > window.innerWidth ||
+        left + width < 0 ||
+        top > window.innerHeight ||
+        top + height < 0
+      ) {
+        resetFloatingImage();
+        return;
+      }
+
+      sourceImage.style.setProperty(
+        "opacity",
+        progress > 0.01 ? "0" : "1",
+        "important",
+      );
+      if (targetImage) {
+        targetImage.style.setProperty(
+          "visibility",
+          progress > 0.01 ? "hidden" : "visible",
+          "important",
+        );
+      }
+
+      if (progress >= 0.995 && !settled) {
+        settled = true;
+        if (targetImage) {
+          targetImage.style.setProperty("opacity", "0", "important");
+          targetImage.style.setProperty("visibility", "hidden", "important");
+        }
+        floatingImage.style.position = "fixed";
+        floatingImage.style.zIndex = "999";
+        syncSettledRect();
+      } else if (progress < 0.995 && settled) {
+        resetFloatingImage();
+      }
+    };
+
+    const captureStartRect = () => {
+      startRect = sourceImage.getBoundingClientRect();
+    };
+
+    const progress = { value: 0 };
+    const tween = gsap.to(progress, {
+      value: 1,
+      ease: "none",
+      onUpdate: () => setFloatingRect(progress.value),
+      scrollTrigger: {
+        trigger: mapRef.current,
+        start: "bottom 60%",
+        endTrigger: targetCard,
+        end: "top 35%",
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        onEnter: captureStartRect,
+        onEnterBack: () => {
+          captureStartRect();
+          resetFloatingImage();
+        },
+        onLeaveBack: resetFloatingImage,
+        onRefresh: captureStartRect,
+      },
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      if (syncFrame !== null) cancelAnimationFrame(syncFrame);
+      if (targetImage) {
+        targetImage.style.setProperty("opacity", "1", "important");
+        targetImage.style.setProperty("visibility", "visible", "important");
+      }
+      sourceImage.style.setProperty("opacity", "1", "important");
+      floatingImage.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -134,7 +313,7 @@ export default function CampusMapSection() {
         <p ref={introductionRef}>{campus.introduction}</p>
       </header>
 
-      <CampusMap mapRef={mapRef} />
+      <CampusMap mapRef={mapRef} mapImageRef={mapImageRef} />
     </section>
   );
 }
@@ -153,8 +332,10 @@ function renderCharacters(text: string) {
 
 function CampusMap({
   mapRef,
+  mapImageRef,
 }: {
   mapRef: RefObject<HTMLDivElement | null>;
+  mapImageRef: RefObject<HTMLImageElement | null>;
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeSpot =
@@ -176,6 +357,7 @@ function CampusMap({
     >
       <Image
         className={styles.campusMapImage}
+        ref={mapImageRef}
         src={campus.image}
         alt={campus.imageAlt}
         fill

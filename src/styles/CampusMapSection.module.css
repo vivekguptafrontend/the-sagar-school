@@ -79,7 +79,7 @@
 
 .campusHotspot {
   position: absolute;
-  z-index: 1;
+  z-index: 1001;
   display: grid;
   width: clamp(55px, 4.688vw, 81px);
   height: clamp(55px, 4.688vw, 81px);

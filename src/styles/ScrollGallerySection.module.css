@@ -108,7 +108,7 @@
 
 .scrollGalleryVisit {
   position: absolute;
-  z-index: 2;
+  z-index: 999;
   top: -30px;
   left: 50%;
   width: clamp(120px, 13.02vw, 225px);
@@ -198,8 +198,7 @@ color: #8d0000;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    var(--theme-main-color);
+  background:var(--theme-main-color);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
