@@ -12,6 +12,7 @@ const journeyItems = appConst.journey.items;
 export default function JourneySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const imageRefs = useRef<Array<HTMLDivElement | null>>([]);
   const scrollTriggerRef = useRef<{ start: number; end: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -86,6 +87,39 @@ export default function JourneySection() {
     };
   }, []);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    const heading = headingRef.current;
+
+    if (
+      !section ||
+      !heading ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      gsap.set(heading, { opacity: 0, y: 36 });
+      gsap.to(heading, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          end: "top 25%",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, section);
+
+    return () => context.revert();
+  }, []);
+
   const scrollToItem = (index: number) => {
     const trigger = scrollTriggerRef.current;
     if (!trigger) return;
@@ -133,7 +167,7 @@ export default function JourneySection() {
         </div>
 
         <div className={styles.journeyContent}>
-          <h2>
+          <h2 ref={headingRef}>
             {appConst.journey.titleLead}
             <em>{appConst.journey.titleAccent}</em>
           </h2>
