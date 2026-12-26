@@ -29,6 +29,11 @@
   will-change: transform;
 }
 
+.scrollGalleryCard,
+.scrollGalleryCenter p {
+  will-change: transform, opacity;
+}
+
 .scrollGalleryCard:nth-child(1) {
   top: 23%;
   left: 6.5%;
@@ -194,8 +199,7 @@ color: #8d0000;
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center, rgba(160, 0, 39, 0.36), transparent 42%),
-    #050505;
+    var(--theme-main-color);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

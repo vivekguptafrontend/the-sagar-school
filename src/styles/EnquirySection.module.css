@@ -20,7 +20,7 @@
 .enquiryIntro h2 {
   margin: 0 0 12px;
   font-family: var(--second-family);
-  font-size: clamp(64px, 5vw, 90px);
+  font-size: clamp(64px, 5vw, 72px);
   font-weight: 400;
   line-height: 102%;
 }
@@ -28,9 +28,15 @@
 .enquiryIntro p {
   margin: 20px 0 30px;
   font-family: var(--second-family);
-  font-size: clamp(16px, 1.5vw, 30px);
+  font-size: clamp(16px, 1.5vw, 26px);
   font-weight: 400;
   line-height: 105%;
+}
+
+.enquiryIntro h2,
+.enquiryIntro p,
+.contactDetails {
+  will-change: transform, opacity;
 }
 
 .contactDetails {
@@ -102,9 +108,9 @@
     align-items: center;
     gap: 9px;
     border:0px;
-   width: clamp(220px, 20vw, 294px);
-    height: clamp(45px, 3.5vw, 64px);
-    font-size: clamp(16px, 1.3vw, 19px);
+   width: clamp(220px, 20vw, 280px);
+    height: clamp(45px, 3.5vw, 60px);
+    font-size: clamp(16px, 1.3vw, 16px);
     font-weight: 700;
     line-height: 105%;
     display: flex;

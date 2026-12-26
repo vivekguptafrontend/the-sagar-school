@@ -43,6 +43,7 @@
   aspect-ratio: 0.84;
   margin-left: 8px;
   background: #eee8e4;
+  border-radius: 44px;
 }
 
 .founderPortraitFrame::before {
@@ -59,6 +60,7 @@
 .founderPortraitFrame img {
   object-fit: cover;
   object-position: center 35%;
+  border-radius: 44px;
 }
 
 .founderContent {
@@ -172,15 +174,15 @@ font-weight: 700;
   justify-content: center;
   font-family: var(--font-family);
 font-weight: 700;
- font-size: clamp(16px, 1.2vw, 19px);
+ font-size: clamp(14px, 1.2vw, 16px);
 line-height: 105%;
 text-align: center;
 gap: 9px;
 text-transform: uppercase;
 color: #fff;
 border-radius: 35px;
-width: clamp(280px, 20vw, 294px);
-height: clamp(56px, 4vw, 64px);
+width: clamp(210px, 18.056vw, 280px);
+height: clamp(56px, 3.993vw, 60px);
 background: var(--theme-main-color);
 }
 @media (max-width: 900px) {

@@ -15,6 +15,7 @@
   font-size: clamp(75px, 8.68vw, 140px);
   line-height: 84%;
   color: #fff;
+  will-change: transform, opacity;
 }
 
 .lifeAtTabs {
@@ -41,6 +42,7 @@
   text-transform: uppercase;
   color: #fff;
   text-align: left;
+   transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .lifeAtTabDot {
@@ -50,7 +52,11 @@
   border: 1px solid rgba(255, 255, 255);
   border-radius: 50%;
 }
-
+.lifeAtTab[aria-pressed="true"] {
+    font-weight: 900;
+   transform: scale(1.2);
+    
+}
 .lifeAtTab[aria-pressed="true"] .lifeAtTabDot {
   border-color: var(--text-color-white);
   background: var(--text-color-white);

@@ -22,9 +22,18 @@
   color: var(--text-color-black);
 }
 
-.campusHeading h2 span {
+.campusHeading h2 .campusTypingLine {
   display: block;
+}
+
+.campusHeading h2 .campusTypingLine:nth-child(2) {
   font-style: italic;
+}
+
+.campusTypingChar {
+  display: inline;
+  white-space: pre-wrap;
+  will-change: transform, opacity;
 }
 
 .campusHeading h2 strong {
@@ -51,6 +60,7 @@
   min-height: 300px;
   overflow: hidden;
   background: #263d2b;
+  will-change: width, margin-left;
 }
 
 .campusMapImage {
@@ -99,6 +109,7 @@
   height: clamp(72px, 5.729vw, 99px);
   transform: translate(-50%, -50%);
   background: rgba(198, 34, 66, 0.48);
+  animation: campusHotspotPulse 1.8s ease-out infinite;
 }
 
 .campusHotspot:hover,
@@ -111,6 +122,39 @@
 
 .campusHotspot:hover:after {
   background: rgba(255, 255, 255, 0.53);
+}
+
+.campusHotspot:hover,
+.campusHotspot:focus-visible,
+.campusHotspotActive {
+  animation: campusHotspotBounce 420ms ease;
+}
+
+@keyframes campusHotspotPulse {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@keyframes campusHotspotBounce {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  55% {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
 }
 
 .campusInfoCard {

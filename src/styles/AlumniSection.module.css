@@ -1,10 +1,10 @@
 .alumni {
-  min-height: clamp(650px, 56vw, 1018px);
+  min-height: clamp(650px, 56vw, 819px);
   display: grid;
-  grid-template-columns: minmax(250px, 0.95fr) minmax(400px, 1.35fr);
+  grid-template-columns: minmax(250px, 0.95fr) minmax(400px, 0.9fr);
   gap: clamp(40px, 8vw, 130px);
   align-items: stretch;
-  padding: 0px 0 0px 10.2%;
+  padding: 0px 20px 0px 10.2%;
   overflow: hidden;
   background: #fbf3ee;
   color: #161211;
@@ -13,7 +13,6 @@
 .alumniCopy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: 35px 0 70px;
 }
 
@@ -21,23 +20,29 @@
   max-width: clamp(320px, 26vw, 460px);
   margin: 0;
   font-family: var(--second-family);
-  font-size: clamp(64px, 8vw, 130px);
+  font-size: clamp(64px, 8vw, 98px);
   font-weight: 400;
   line-height: 102%;
 }
 
 .alumniCopy p {
-  max-width: clamp(280px, 20vw, 391px);
+  max-width: clamp(280px, 20vw, 321px);
   margin: 16px 0 0;
   font-family: var(--second-family);
-  font-size: clamp(16px, 2vw, 30px);
+  font-size: clamp(16px, 2vw, 26px);
   font-weight: 400;
   line-height: 105%;
 }
 
+.alumniCopy h2,
+.alumniCopy p,
 .alumniLink {
-  width: clamp(280px, 22vw, 336px);
-height: clamp(56px, 5vw, 86px);
+  will-change: transform, opacity;
+}
+
+.alumniLink {
+  width: clamp(280px, 22vw, 300px);
+height: clamp(56px, 5vw, 66px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,8 +55,8 @@ height: clamp(56px, 5vw, 86px);
   transition: background 180ms ease, transform 180ms ease;
   font-family: var(--font-family);
 font-weight: 700;
- font-size: clamp(16px, 1.4vw, 23px);
-line-height: 105%;
+ font-size: clamp(16px, 1.4vw, 18px);
+margin-top: 45px;
 }
 
 .alumniLink:hover {
@@ -64,10 +69,10 @@ line-height: 105%;
 }
 
 .alumniGallery {
-  height: clamp(650px, 56vw, 1018px);
+  height: clamp(650px, 56vw, 819px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
   overflow: hidden;
 }
 
@@ -75,7 +80,7 @@ line-height: 105%;
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   height: max-content;
   min-width: 0;
 }
@@ -97,8 +102,8 @@ line-height: 105%;
 
 .alumniCard {
   position: relative;
-  border-radius: 72px;
-  height: clamp(350px, 29vw, 472px);
+  border-radius: 36px;
+  height: clamp(280px, 29vw, 380px);
   flex: 0 0 auto;
   overflow: hidden;
   background: #e4d7cc;

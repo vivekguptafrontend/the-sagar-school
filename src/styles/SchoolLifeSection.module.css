@@ -2,16 +2,17 @@
   overflow: hidden;
   background: var(--text-color-white);
   color: #141414;
-  padding-bottom: clamp(120px, 11vw, 190px);
+  padding-bottom: clamp(60px, 11vw, 90px);
 }
 
 .schoolLifeTitle {
-  margin: clamp(56px, 5.38vw, 93px) clamp(28px, 5.67vw, 98px)
-    clamp(56px, 4.52vw, 78px);
-  font-size: clamp(48px, 3.4vw,60px);
+  margin: clamp(48px, 5.38vw, 60px) clamp(28px, 5.67vw, 98px)
+    clamp(56px, 4.52vw, 60px);
+  font-size: clamp(36px, 3.4vw,52px);
   font-family: var(--second-family);
   font-weight: 400;
   line-height: 113%;
+  will-change: transform, opacity;
 }
 
 .schoolLifeTitle span {
@@ -38,11 +39,11 @@
 }
 
 .schoolLifeTrackRight {
-  animation: schoolLifeToRight 48s linear infinite;
+  animation: none;
 }
 
 .schoolLifeTrackLeft {
-  animation: schoolLifeToLeft 48s linear infinite;
+  animation: none;
 }
 
 .schoolLifeGroup {
@@ -54,11 +55,11 @@
 
 .schoolLifeCard {
   position: relative;
-  flex: 0 0 clamp(175px, 25vw, 483px);
-  height: clamp(210px, 29vw, 510px);
+  flex: 0 0 clamp(175px, 25vw, 380px);
+  height: clamp(210px, 29vw, 410px);
   margin: 0;
   overflow: hidden;
-  border-radius: 47px;
+  border-radius: 36px;
   background: #e8e4df;
 }
 
@@ -67,7 +68,7 @@
 }
 
 .schoolLifeCardWide {
-  flex-basis: clamp(280px, 25vw, 483px);
+  flex-basis: clamp(280px, 25vw, 380px);
 }
 
 .schoolLifeStat {
@@ -82,7 +83,7 @@
 
 .schoolLifeStat strong {
   font-family: var(--third-family);
-  font-size: clamp(60px, 8vw, 150px);
+  font-size: clamp(60px, 8vw, 110px);
   font-weight: 900;
   line-height: 99%;
   text-align: left;
@@ -92,7 +93,7 @@
 .schoolLifeStat span {
   margin-top: 10px;
   font-family: var(--font-family);
-  font-size: clamp(16px, 2vw, 25px);
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 400;
   text-transform: uppercase;
   line-height: 99%;
@@ -100,14 +101,14 @@
   color: #fff;
 }
 .schoolLifeCardWide.schoolLifeStat strong{
-  font-size: clamp(24px, 2.2vw, 40px);
+  font-size: clamp(24px, 2.2vw, 32px);
 line-height: 129%;
 letter-spacing: -0.02em;
 }
 .schoolLifeStat p {
   margin: 10px 0 0;
   font-family: var(--second-family);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(16px, 2vw, 18px);
  font-family: var(--font5);
 font-weight: 400;
 line-height: 129%;

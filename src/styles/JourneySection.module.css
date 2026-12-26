@@ -6,7 +6,7 @@
 .journeySticky {
   position: relative;
   height: 100vh;
-  min-height: 990px;
+  min-height: 760px;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   overflow: hidden;
@@ -18,24 +18,27 @@
   min-height: 0;
   overflow: hidden;
   background: #fbf4ee;
+  
 }
 
 .journeyImageSlide {
   position: absolute;
   inset: 0;
+    border-radius:0 45px 45px 0;
   will-change: transform, opacity;
 }
 
 .journeyImage img {
   object-fit: cover;
   object-position: center;
+  border-radius:0 45px 45px 0;
 }
 
 .journeyContent {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 95px clamp(30px, 4vw, 70px);
+  padding: 75px clamp(30px, 4vw, 60px);
   color: #201b1a;
 }
 
@@ -43,7 +46,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-size: clamp(46px, 5vw, 80px);
+  font-size: clamp(46px, 5vw, 72px);
   font-family: var(--font3);
   font-weight: 700;
   line-height: 105%;
@@ -60,7 +63,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(10px, 1.4vh, 16px);
+  gap: clamp(10px, 3vh, 20px);
   margin: 3.5vh 0 0;
   padding: 0;
   list-style: none;
@@ -69,7 +72,7 @@
 .journeyTimeline::before {
   position: absolute;
   top: 24px;
-  bottom: 30px;
+  bottom: 50px;
   left: 16px;
   width: 2px;
   background: #a00027;
@@ -89,7 +92,7 @@
   grid-template-columns: 32px minmax(90px, 0.66fr) 1px minmax(150px, 1fr);
   align-items: center;
   gap: clamp(12px, 1.6vw, 26px);
-  padding: 25px 0;
+  padding: 0px 0 20px;
   border: 0;
   background: transparent;
   color: #201b1a;
@@ -162,6 +165,8 @@ line-height: 145%;
 
 .activeJourneyEntry .journeyDetails strong {
   color: #a00027;
+    font-size: clamp(14px, 1.3vw, 22px);
+    font-weight: 800;
 }
 
 @media (max-width: 900px) {
