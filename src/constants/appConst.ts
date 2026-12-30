@@ -76,7 +76,14 @@ export const appConst = {
           alt: "Students collaborating as a group",
           size: "regular",
         },
+     
         {
+          type: "image",
+          src: "/assets/images/Alumni-13.jpg",
+          alt: "Student exploring a school library",
+          size: "regular",
+        },
+           {
           type: "stat",
           value: "1:8",
           label: "Teacher to students.",
@@ -85,28 +92,39 @@ export const appConst = {
         },
         {
           type: "image",
-          src: "/assets/images/Alumni-13.jpg",
-          alt: "Student exploring a school library",
-          size: "regular",
-        },
-        {
-          type: "image",
           src: "/assets/images/Alumni-14.jpg",
           alt: "Students collaborating as a group",
           size: "regular",
         },
-       
+          {
+          type: "image",
+          src: "/assets/images/CampusMap-01.jpeg",
+          alt: "Students collaborating as a group",
+          size: "wide",
+        },
+           {
+          type: "image",
+          src: "/assets/images/gallery-01.png",
+          alt: "Students collaborating as a group",
+          size: "wide",
+        },
       ],
       [
         {
           type: "image",
-          src: "/assets/images/Alumni-09.jpg",
+          src: "/assets/images/CampusMap-07.jpg",
           alt: "Students collaborating as a group",
           size: "wide",
         },
          {
           type: "image",
-          src: "/assets/images/Alumni-17.jpeg",
+          src: "/assets/images/gallery-05.jpeg",
+          alt: "Students collaborating as a group",
+          size: "wide",
+        },
+         {
+          type: "image",
+          src: "/assets/images/gallery-04.jpeg",
           alt: "Students collaborating as a group",
           size: "wide",
         },
@@ -120,13 +138,19 @@ export const appConst = {
         },
         {
           type: "image",
-          src: "/assets/images/Alumni-11.jpg",
+          src: "/assets/images/gallery-02.png",
           alt: "Students learning together in a classroom",
           size: "regular",
         },
          {
           type: "image",
-          src: "/assets/images/Alumni-08.jpg",
+          src: "/assets/images/CampusMap-04.png",
+          alt: "Students learning together in a classroom",
+          size: "regular",
+        },
+        {
+          type: "image",
+          src: "/assets/images/gallery-03.png",
           alt: "Students learning together in a classroom",
           size: "regular",
         },
@@ -141,25 +165,25 @@ export const appConst = {
     items: [
       {
         label: "Beyond the classroom",
-        image: "/assets/images/life-at-tss-01.png",
+        image: "/assets/images/CampusMap-06.jpeg",
         imageAlt: "Students learning together in a classroom",
         imagePosition: "center center",
       },
       {
         label: "The creative side",
-        image: "/assets/images/Alumni-13.jpg",
+        image: "/assets/images/CampusMap-03.jpeg",
         imageAlt: "Students collaborating on a creative project",
         imagePosition: "center center",
       },
       {
         label: "A place to call home",
-        image: "/assets/images/life-at-tss-02.png",
+        image: "/assets/images/CampusMap-05.png",
         imageAlt: "The Sagar School campus surrounded by greenery",
         imagePosition: "center center",
       },
       {
         label: "Growing together",
-        image: "/assets/images/life-at-tss-03.png",
+        image: "/assets/images/CampusMap-08.png",
         imageAlt: "Students learning together in a classroom",
         imagePosition: "70% center",
       },
@@ -171,7 +195,7 @@ export const appConst = {
       },
       {
         label: "Celebrating together",
-        image: "/assets/images/life-at-tss-05.png",
+        image: "/assets/images/CampusMap-07.jpg",
         imageAlt: "Students collaborating as a group",
         imagePosition: "30% center",
       },
@@ -437,7 +461,7 @@ export const appConst = {
         title: "Boarding, Dining & Health",
         description:
           "Air-conditioned residential houses with beds, wardrobes, study tables, common rooms, and 24/7 security.",
-        image: "/assets/images/family-slide-1.jpg",
+        image: "/assets/images/CampusMap-01.jpeg",
         imageAlt: "Students learning together in a classroom",
         x: 63,
         y: 29,
@@ -447,7 +471,7 @@ export const appConst = {
         title: "Learning Spaces",
         description:
           "Purposeful learning spaces support curiosity, focused study and discovery.",
-        image: "/assets/images/family-slide-2.jpg",
+        image: "/assets/images/CampusMap-02.jpeg",
         imageAlt: "Student exploring a school library",
         x: 48,
         y: 51,
@@ -457,7 +481,7 @@ export const appConst = {
         title: "Sports & Recreation",
         description:
           "Open grounds and shared spaces give students room to move, play and recharge.",
-        image: "/assets/images/school-campus.png",
+        image: "/assets/images/CampusMap-04.png",
         imageAlt: "Green grounds on The Sagar School campus",
         x: 24,
         y: 68,
@@ -467,7 +491,7 @@ export const appConst = {
         title: "Arts & Activities",
         description:
           "Creative and activity spaces give students room to explore their interests.",
-        image: "/assets/images/family-slide-3.jpg",
+        image: "/assets/images/CampusMap-03.jpeg",
         imageAlt: "Students collaborating as a group",
         x: 63,
         y: 82,

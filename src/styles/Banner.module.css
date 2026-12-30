@@ -175,7 +175,7 @@
   margin: 0;
   font-family: var(--second-family);
   font-weight: 400;
-  font-size: clamp(42px, 7.523vw, 98px);
+  font-size: clamp(42px, 6.523vw, 98px);
   line-height: 99%;
   text-align: center;
   color: var(--text-color-white);

@@ -31,16 +31,7 @@ export default function RecognitionSection() {
       const starts = [8, 5];
       const targets = [3, 1];
       const counters: Array<{ value: number }> = [];
-      const timeline = gsap.timeline({
-        repeat: -1,
-        repeatDelay: 1.2,
-        onRepeat: () => {
-          ranks.forEach((rank, index) => {
-            counters[index].value = starts[index];
-            rank.textContent = String(starts[index]);
-          });
-        },
-      });
+      const timeline = gsap.timeline();
 
       ranks.forEach((rank, index) => {
         const counter = { value: starts[index] };
@@ -99,40 +90,46 @@ export default function RecognitionSection() {
           <em>{appConst.recognition.titleLineThree}</em>
         </h2>
         <div className={styles.recognitionBadge}>
-          <Image
-            src="/assets/images/rank-04.png"
-            alt={appConst.recognition.indiaRankAlt}
-            width={290}
-            height={200}
-          />
-          <div className={styles.recognitionRank} aria-label="Rank 3">
-            #<span
-              ref={(node) => {
-                rankRefs.current[0] = node;
-              }}
-              aria-hidden="true"
-            >
-              3
-            </span>
+          <div className={styles.recognitionMedal}>
+            <Image
+              src="/assets/images/rank-05.png"
+              alt={appConst.recognition.indiaRankAlt}
+              width={290}
+              height={200}
+            />
+            <div className={styles.recognitionRank} aria-label="Rank 3">
+              #<span
+                ref={(node) => {
+                  rankRefs.current[0] = node;
+                }}
+                aria-hidden="true"
+              >
+                3
+              </span>
+            </div>
           </div>
+          <div className={styles.recognitionLabel}>In India</div>
         </div>
         <div className={styles.recognitionBadge}>
-          <Image
-            src="/assets/images/rank-03.png"
-            alt={appConst.recognition.rajasthanRankAlt}
-            width={290}
-            height={200}
-          />
-          <div className={styles.recognitionRank} aria-label="Rank 1">
-            #<span
-              ref={(node) => {
-                rankRefs.current[1] = node;
-              }}
-              aria-hidden="true"
-            >
-              1
-            </span>
+          <div className={styles.recognitionMedal}>
+            <Image
+              src="/assets/images/rank-05.png"
+              alt={appConst.recognition.rajasthanRankAlt}
+              width={290}
+              height={200}
+            />
+            <div className={styles.recognitionRank} aria-label="Rank 1">
+              #<span
+                ref={(node) => {
+                  rankRefs.current[1] = node;
+                }}
+                aria-hidden="true"
+              >
+                1
+              </span>
+            </div>
           </div>
+          <div className={styles.recognitionLabel}>In Rajasthan</div>
         </div>
       </div>
     </section>

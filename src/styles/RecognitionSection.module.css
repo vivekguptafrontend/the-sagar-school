@@ -26,18 +26,29 @@
 }
 
 .recognitionRank {
-  font-size: clamp(72px, 6.4vw, 110px);
+  font-size: clamp(72px, 6.4vw, 90px);
   font-family: var(--font3);
   font-weight: 400;
   position: absolute;
-  bottom: 0%;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   color: #fff;
+  line-height: clamp(72px, 6.4vw, 90px);
+}
+
+.recognitionLabel {
+  margin-top: 8px;
+  font-family: var(--font3);
+  font-weight: 400;
+  font-size: clamp(18px, 2.4vw, 26px);
+  line-height: 105%;
+  color: #fff;
+  text-align: center;
 }
 
 .recognitionRank span {
-  font-size: clamp(72px, 12vw, 180px);
+  font-size: clamp(72px, 12vw, 160px);
 }
 
 .recognitionBadge {
@@ -47,7 +58,12 @@
   justify-content: center;
   padding: 8px 26px;
   position: relative;
+  flex-direction: column;
+}
 
+.recognitionMedal {
+  width: min(100%, 290px);
+  position: relative;
 }
 
 .recognitionBadge::after {
@@ -62,9 +78,9 @@
   background: #fff;
 }
 
-.recognitionBadge img {
+.recognitionMedal img {
   display: block;
-  width: min(100%, 290px);
+  width: 100%;
   height: auto;
 }
 
@@ -105,7 +121,7 @@
     border-left: 0;
   }
 
-  .recognitionBadge img {
+  .recognitionMedal {
     width: min(100%, 145px);
   }
 }

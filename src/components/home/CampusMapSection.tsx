@@ -113,6 +113,7 @@ export default function CampusMapSection() {
     let startRect: DOMRect | null = sourceImage.getBoundingClientRect();
     let settled = false;
     let syncFrame: number | null = null;
+    let transferActive = false;
 
     const resetFloatingImage = () => {
       settled = false;
@@ -151,7 +152,7 @@ export default function CampusMapSection() {
     };
 
     const setFloatingRect = (progress: number) => {
-      if (!startRect) return;
+      if (!startRect || !transferActive) return;
 
       const targetRect = targetCard.getBoundingClientRect();
       const interpolate = (start: number, end: number) =>
@@ -235,14 +236,25 @@ export default function CampusMapSection() {
         start: "bottom 60%",
         endTrigger: targetCard,
         end: "top 35%",
-        scrub: 0.8,
+        scrub: 0.15,
         invalidateOnRefresh: true,
-        onEnter: captureStartRect,
+        onEnter: () => {
+          transferActive = true;
+          captureStartRect();
+        },
         onEnterBack: () => {
+          transferActive = true;
           captureStartRect();
           resetFloatingImage();
         },
-        onLeaveBack: resetFloatingImage,
+        onLeave: () => {
+          transferActive = false;
+          resetFloatingImage();
+        },
+        onLeaveBack: () => {
+          transferActive = false;
+          resetFloatingImage();
+        },
         onRefresh: captureStartRect,
       },
     });
