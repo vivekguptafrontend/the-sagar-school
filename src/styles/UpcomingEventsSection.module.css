@@ -4,6 +4,7 @@
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.9fr);
   background: #f7f7e9;
   color: #141414;
+  margin-top: 60px;
 }
 
 .upcomingEventImage {
@@ -11,7 +12,7 @@
   min-height: clamp(450px, 44vw, 653px);
   overflow: hidden;
   background: #f7f7e9;
-  animation: eventFadeIn 450ms ease both;
+  will-change: transform, opacity;
 }
 
 .upcomingEventImage img {
@@ -24,7 +25,7 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(36px, 5vw, 75px) clamp(60px, 6.5vw, 110px);
-  animation: eventFadeIn 450ms ease both;
+  will-change: transform, opacity;
 }
 
 .upcomingEventLabel {
@@ -58,7 +59,7 @@
 
 .upcomingEventMeta {
   display: flex;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   align-items: center;
   gap: 15px;
   margin-bottom:45px;
@@ -67,6 +68,7 @@
   font-size: clamp(16px, 1.24vw, 18px);
   line-height: 159%;
   letter-spacing: -0.02em;
+   max-width: 668px;
 }
 
 .upcomingEventMeta span {
@@ -74,6 +76,7 @@
   min-height: 24px;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
 }
 
 .upcomingEventMeta span+span {
@@ -135,7 +138,12 @@
   }
 }
 
+
+
 @media (max-width: 700px) {
+  .upcomingEventMeta {
+    flex-wrap: wrap;
+  }
   .upcomingEvents {
     grid-template-columns: 1fr;
     width: calc(100% - 0px);

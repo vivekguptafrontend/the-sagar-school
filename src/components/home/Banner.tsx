@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "../../styles/Banner.module.css";
@@ -10,6 +10,9 @@ import { appConst } from "@/constants/appConst";
 const slide = appConst.banner.slides[0];
 
 export default function Banner() {
+  const [hoveredAction, setHoveredAction] = useState<
+    "primary" | "secondary" | null
+  >(null);
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
@@ -90,8 +93,26 @@ export default function Banner() {
         </h1>
         <p ref={descriptionRef}>{slide.description}</p>
         <div className={styles.actions} ref={actionsRef}>
-          <a className={styles.primaryAction} href="#visit">{appConst.banner.visit}</a>
-          <a className={styles.secondaryAction} href="#about">{appConst.banner.explore}</a>
+          <a
+            className={`${styles.primaryAction} ${
+              hoveredAction !== "secondary" ? styles.actionActive : ""
+            }`}
+            href="#visit"
+            onMouseEnter={() => setHoveredAction("primary")}
+            onMouseLeave={() => setHoveredAction(null)}
+          >
+            {appConst.banner.visit}
+          </a>
+          <a
+            className={`${styles.secondaryAction} ${
+              hoveredAction === "secondary" ? styles.actionActive : ""
+            }`}
+            href="#about"
+            onMouseEnter={() => setHoveredAction("secondary")}
+            onMouseLeave={() => setHoveredAction(null)}
+          >
+            {appConst.banner.explore}
+          </a>
         </div>
       </div>
 

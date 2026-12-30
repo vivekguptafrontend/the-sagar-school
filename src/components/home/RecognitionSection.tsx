@@ -26,27 +26,32 @@ export default function RecognitionSection() {
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    let cleanupScrollListener: (() => void) | undefined;
     const context = gsap.context(() => {
+      const starts = [15, 10];
       const targets = [3, 1];
+      const counters: Array<{ value: number }> = [];
       const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 78%",
-          end: "top 25%",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
+        repeat: -1,
+        repeatDelay: 1.2,
+        onRepeat: () => {
+          ranks.forEach((rank, index) => {
+            counters[index].value = starts[index];
+            rank.textContent = String(starts[index]);
+          });
         },
       });
 
       ranks.forEach((rank, index) => {
-        const counter = { value: 0 };
-        rank.textContent = "0";
+        const counter = { value: starts[index] };
+        counters[index] = counter;
+        rank.textContent = String(starts[index]);
         timeline.to(
           counter,
           {
             value: targets[index],
-            duration: 1.2,
-            ease: "power2.out",
+            duration: 2.4,
+            ease: "sine.inOut",
             onUpdate: () => {
               rank.textContent = String(Math.round(counter.value));
             },
@@ -54,9 +59,30 @@ export default function RecognitionSection() {
           0,
         );
       });
+
+      let scrollTimeout: number | undefined;
+      const handleScroll = () => {
+        window.clearTimeout(scrollTimeout);
+        scrollTimeout = window.setTimeout(() => {
+          counters.forEach((counter, index) => {
+            counter.value = starts[index];
+            ranks[index].textContent = String(starts[index]);
+          });
+          timeline.restart();
+        }, 120);
+      };
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      cleanupScrollListener = () => {
+        window.clearTimeout(scrollTimeout);
+        window.removeEventListener("scroll", handleScroll);
+      };
     }, section);
 
-    return () => context.revert();
+    return () => {
+      cleanupScrollListener?.();
+      context.revert();
+    };
   }, []);
 
   return (

@@ -40,13 +40,11 @@ export default function CampusMapSection() {
       );
 
       gsap.set(characters, { opacity: 0, y: 8 });
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: heading,
-          start: "top 78%",
-          end: "bottom 25%",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
+      const typingTimeline = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 1.2,
+        onRepeat: () => {
+          gsap.set(characters, { opacity: 0, y: 8 });
         },
       })
         .to(
@@ -54,23 +52,23 @@ export default function CampusMapSection() {
           {
             opacity: 1,
             y: 0,
-            duration: 0.2,
-            stagger: 0.025,
-            ease: "power1.out",
-          },
-          0,
-        )
-        .fromTo(
-          introduction,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
+            duration: 0.18,
+            stagger: 0.022,
             ease: "power2.out",
           },
-          0.25,
+          0,
         );
+
+      gsap.fromTo(
+        introduction,
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+        },
+      );
     }, heading);
 
     return () => context.revert();
@@ -98,10 +96,11 @@ export default function CampusMapSection() {
     floatingImage.setAttribute("aria-hidden", "true");
     Object.assign(floatingImage.style, {
       position: "fixed",
-      zIndex: "999",
+      zIndex: "9",
       objectFit: "cover",
       pointerEvents: "none",
       opacity: "0",
+      display: "none",
       transform: "none",
     });
     document.body.append(floatingImage);
@@ -124,9 +123,10 @@ export default function CampusMapSection() {
       document.body.append(floatingImage);
       Object.assign(floatingImage.style, {
         position: "fixed",
-        zIndex: "999",
+        zIndex: "9",
         opacity: "0",
         visibility: "hidden",
+        display: "none",
         borderRadius: "0",
       });
       sourceImage.style.setProperty("opacity", "1", "important");
@@ -175,6 +175,8 @@ export default function CampusMapSection() {
       floatingImage.style.opacity = progress > 0.01 ? "1" : "0";
       floatingImage.style.visibility =
         progress > 0.01 ? "visible" : "hidden";
+      floatingImage.style.display =
+        progress > 0.01 ? "block" : "none";
       floatingImage.style.borderRadius =
         progress > 0.8 ? getComputedStyle(targetCard).borderRadius : "0";
 
@@ -208,7 +210,7 @@ export default function CampusMapSection() {
           targetImage.style.setProperty("visibility", "hidden", "important");
         }
         floatingImage.style.position = "fixed";
-        floatingImage.style.zIndex = "999";
+        floatingImage.style.zIndex = "9";
         syncSettledRect();
       } else if (progress < 0.995 && settled) {
         resetFloatingImage();

@@ -221,19 +221,133 @@
 }
 
 .primaryAction {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--theme-text-color);
   border: 1px solid var(--theme-text-color);
+  transition: color 260ms ease, border-color 260ms ease,
+    background 260ms ease, transform 180ms ease;
 }
 
-.primaryAction:hover {
-  background: var(--text-color-white);
+.actions .primaryAction:hover:not(.actionActive) {
+  background: transparent;
   border: 1px solid var(--text-color-white);
-  color: var(--theme-text-color);
+  color: var(--text-color-white);
+}
+
+.actions .primaryAction.actionActive {
+  background: var(--theme-text-color);
+  border-color: var(--theme-text-color);
+  color: var(--text-color-white);
+}
+
+.actions .primaryAction.actionActive::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.actions:has(.secondaryAction:hover) .primaryAction {
+  background: transparent;
+  border-color: var(--text-color-white);
+  color: var(--text-color-white);
+}
+
+.actions:has(.secondaryAction:hover) .primaryAction::before {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.actions:has(.secondaryAction:hover) .secondaryAction {
+  background: var(--theme-text-color);
+  border-color: var(--theme-text-color);
+  color: var(--text-color-white);
+}
+
+.actions:has(.secondaryAction:hover) .secondaryAction::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.actions:has(.primaryAction:hover) .secondaryAction {
+  background: transparent;
+  border-color: var(--text-color-white);
+  color:var(--text-color-white);
+}
+
+.actions:has(.primaryAction:hover) .secondaryAction::before {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.primaryAction::before {
+  position: absolute;
+  inset: 0;
+  background: var(--theme-text-color);
+  content: "";
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.actions .primaryAction:hover::before {
+  transform: scaleX(0);
+  transform-origin: right;
 }
 
 .secondaryAction {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border: 1px solid var(--text-color-white);
   background: transparent;
+  transition: color 260ms ease, border-color 260ms ease,
+    background 260ms ease, transform 180ms ease;
+}
+
+.actions .secondaryAction:hover {
+  background: transparent;
+  border-color: var(--text-color-white);
+  color: var(--text-color-white);
+}
+
+.actions .secondaryAction.actionActive {
+  background: var(--theme-text-color);
+  border-color: var(--theme-text-color);
+  color: var(--text-color-white);
+}
+
+.actions .secondaryAction.actionActive::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.secondaryAction::before {
+  position: absolute;
+  inset: 0;
+  background: var(--theme-text-color);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.actions .secondaryAction:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.actions:has(.secondaryAction:hover) .primaryAction {
+  background: transparent;
+  border-color: var(--text-color-white);
+  color: var(--text-color-white);
+}
+
+.actions:has(.secondaryAction:hover) .primaryAction::before {
+  transform: scaleX(0);
+  transform-origin: right;
 }
 
 .actions a:hover {

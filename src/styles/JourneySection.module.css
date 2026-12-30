@@ -169,6 +169,12 @@ line-height: 145%;
     font-size: clamp(14px, 1.3vw, 22px);
     font-weight: 800;
 }
+@media (min-width: 1024px) and (max-width: 1366px) {
+  
+.journeyEntry {
+  grid-template-columns: 32px minmax(90px, 0.35fr) 1px minmax(150px, 1fr);
+}
+}
 
 @media (max-width: 900px) {
 

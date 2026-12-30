@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import styles from "../../styles/UpcomingEventsSection.module.css";
 import { appConst } from "@/constants/appConst";
 
@@ -10,6 +11,8 @@ const eventSlides = appConst.upcomingEvents.slides;
 export default function UpcomingEventsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const pausedRef = useRef(false);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const slide = eventSlides[activeIndex];
 
   useEffect(() => {
@@ -23,6 +26,45 @@ export default function UpcomingEventsSection() {
 
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    const content = contentRef.current;
+
+    if (
+      !image ||
+      !content ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        image,
+        { opacity: 0, scale: 1.04, x: -28 },
+        {
+          opacity: 1,
+          scale: 1,
+          x: 0,
+          duration: 0.65,
+          ease: "power3.out",
+        },
+      );
+      gsap.fromTo(
+        content,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power3.out",
+        },
+      );
+    });
+
+    return () => context.revert();
+  }, [activeIndex]);
 
   return (
     <section
@@ -46,7 +88,11 @@ export default function UpcomingEventsSection() {
         }
       }}
     >
-      <div className={styles.upcomingEventImage} key={slide.image}>
+      <div
+        className={styles.upcomingEventImage}
+        key={slide.image}
+        ref={imageRef}
+      >
         <Image
           src={slide.image}
           alt={slide.imageAlt}
@@ -55,7 +101,11 @@ export default function UpcomingEventsSection() {
           priority={activeIndex === 0}
         />
       </div>
-      <div className={styles.upcomingEventContent} key={slide.title}>
+      <div
+        className={styles.upcomingEventContent}
+        key={slide.title}
+        ref={contentRef}
+      >
         <span className={styles.upcomingEventLabel}>
           {appConst.upcomingEvents.eyebrow}
         </span>

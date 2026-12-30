@@ -38,12 +38,18 @@
   will-change: transform;
 }
 
+.schoolLifeAutoTrack {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
 .schoolLifeTrackRight {
-  animation: none;
+  animation: schoolLifeToRight 48s linear infinite;
 }
 
 .schoolLifeTrackLeft {
-  animation: none;
+  animation: schoolLifeToLeft 48s linear infinite;
 }
 
 .schoolLifeGroup {

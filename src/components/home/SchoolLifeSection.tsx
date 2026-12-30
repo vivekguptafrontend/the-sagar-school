@@ -62,19 +62,18 @@ function GalleryRow({
 
   return (
     <div className={styles.schoolLifeViewport} role="group" aria-label={label}>
-      <div
-        className={`${styles.schoolLifeTrack} ${trackClass}`}
-        ref={trackRef}
-      >
-        {[0, 1, 2].map((copy) => (
-          <div
-            className={styles.schoolLifeGroup}
-            aria-hidden={copy > 0}
-            key={copy}
-          >
-            <GalleryCards row={row} />
-          </div>
-        ))}
+      <div className={styles.schoolLifeTrack} ref={trackRef}>
+        <div className={`${styles.schoolLifeAutoTrack} ${trackClass}`}>
+          {[0, 1, 2].map((copy) => (
+            <div
+              className={styles.schoolLifeGroup}
+              aria-hidden={copy > 0}
+              key={copy}
+            >
+              <GalleryCards row={row} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -136,7 +135,9 @@ export default function SchoolLifeSection() {
       });
     }, section);
 
-    return () => context.revert();
+    return () => {
+      context.revert();
+    };
   }, []);
 
   return (
