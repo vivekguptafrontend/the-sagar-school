@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10;
+  z-index: 1004;
   height: 112px;
   display: grid;
   grid-template-columns: 280px 1fr 280px;
@@ -117,6 +117,173 @@ color: var(--background);
   background: transparent;
 }
 
+.monthRail {
+  position: fixed;
+  z-index: 1003;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(44px, 5.787vw, 60px);
+  height: clamp(180px, 18.692vw, 240px);
+  display: grid;
+  place-items: center;
+  background: var(--theme-text-color);
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.monthRail span {
+  display: block;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: clamp(16px, 1.273vw, 18px);
+  line-height: 113%;
+  text-transform: uppercase;
+  color: var(--text-color-white);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.askButton {
+  position: fixed;
+  z-index: 1002;
+  left: 28px;
+  bottom: 28px;
+  height: clamp(32px, 4vw, 50px);
+  width: clamp(120px, 13vw, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 19px;
+  border-radius: 999px;
+  background: var(--text-color-white);
+  color: #000;
+  font-family: var(--font-family);
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.askButtonIcon {
+  width: clamp(14px, 1.2vw, 25px);
+  height: auto;
+}
+
+.monthModal {
+  width: min(92vw, 820px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--text-color-white);
+  color: #201b1a;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.monthModal::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.monthModalHeader {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px 28px;
+  background: var(--text-color-white);
+  text-align: center;
+}
+
+.monthModalHeader p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.monthModalHeader h2 {
+  margin: 0;
+  color: #a3153a;
+  font-family: var(--second-family);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.monthModalClose {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #a3153a;
+  color: var(--text-color-white);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.monthModalBody {
+  padding: 26px 28px 30px;
+  background: #171313;
+}
+
+.monthModalDescription {
+  max-width: 620px;
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-family: var(--second-family);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.45;
+}
+
+.monthModalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.monthModalCard {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #242020;
+}
+
+.monthModalCardImage {
+  position: relative;
+  height: clamp(180px, 25vw, 260px);
+  overflow: hidden;
+}
+
+.monthModalCardImage img {
+  object-fit: cover;
+}
+
+.monthModalCard h3 {
+  margin: 0;
+  padding: 16px 18px;
+  color: #ffffff;
+  font-family: var(--second-family);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+}
+
 .mobileNav {
   display: none;
 }
@@ -133,6 +300,156 @@ color: var(--background);
   }
 }
 
+
+.monthRail {
+  position: fixed;
+  z-index: 1003;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(44px, 5.787vw, 60px);
+  height: clamp(180px, 18.692vw, 200px);
+  display: grid;
+  place-items: center;
+  background: var(--theme-text-color);
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.monthRail span {
+  display: block;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: clamp(16px, 1.273vw, 18px);
+  line-height: 113%;
+  text-transform: uppercase;
+  color: var(--text-color-white);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.monthRail:focus-visible {
+  outline: 3px solid var(--text-color-white);
+  outline-offset: -6px;
+}
+
+.monthModal {
+  width: min(92vw, 820px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--text-color-white);
+  color: #201b1a;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.monthModal::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.monthModalHeader {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px 28px;
+  background: var(--text-color-white);
+  text-align: center;
+}
+
+.monthModalHeader p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.monthModalHeader h2 {
+  margin: 0;
+  color: #a3153a;
+  font-family: var(--second-family);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.monthModalClose {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #a3153a;
+  color: var(--text-color-white);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.monthModalClose:focus-visible {
+  outline: 3px solid #a3153a;
+  outline-offset: 3px;
+}
+
+.monthModalBody {
+  padding: 26px 28px 30px;
+  background: #171313;
+}
+
+.monthModalDescription {
+  max-width: 620px;
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-family: var(--second-family);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.45;
+}
+
+.monthModalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.monthModalCard {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #242020;
+}
+
+.monthModalCardImage {
+  position: relative;
+  height: clamp(180px, 25vw, 260px);
+  overflow: hidden;
+}
+
+.monthModalCardImage img {
+  object-fit: cover;
+}
+
+.monthModalCard h3 {
+  margin: 0;
+  padding: 16px 18px;
+  color: #ffffff;
+  font-family: var(--second-family);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+}
 
 
 @media (max-width: 900px) {
@@ -233,6 +550,11 @@ color: var(--background);
 }
 
 @media (max-width: 600px) {
+  .askButton {
+    left: 16px;
+    bottom: 16px;
+    max-width: calc(100vw - 32px);
+  }
 
   .header {
     height: 82px;

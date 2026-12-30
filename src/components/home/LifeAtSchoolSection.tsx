@@ -11,8 +11,37 @@ export default function LifeAtSchoolSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
   const section = appConst.lifeAtSchool;
   const activeItem = section.items[activeIndex];
+
+  useEffect(() => {
+    section.items.forEach((item) => {
+      const image = new window.Image();
+      image.src = item.image;
+    });
+  }, [section.items]);
+
+  useEffect(() => {
+    const frame = imageRef.current;
+    if (!frame) return;
+
+    const image = frame.querySelector<HTMLImageElement>("img");
+    if (!image) return;
+
+    const reveal = () => {
+      image.style.opacity = "1";
+      image.style.visibility = "visible";
+    };
+
+    if (image.complete) {
+      reveal();
+      return;
+    }
+
+    image.addEventListener("load", reveal, { once: true });
+    return () => image.removeEventListener("load", reveal);
+  }, [activeIndex]);
 
   useEffect(() => {
     const sectionElement = sectionRef.current;
@@ -82,6 +111,7 @@ export default function LifeAtSchoolSection() {
       </div>
       <div
         className={styles.lifeAtImageFrame}
+        ref={imageRef}
         aria-live="polite"
         aria-atomic="true"
       >
@@ -92,6 +122,7 @@ export default function LifeAtSchoolSection() {
           fill
           sizes="(max-width: 760px) 90vw, 58vw"
           priority={activeIndex === 0}
+          loading={activeIndex === 0 ? "eager" : "lazy"}
           className={styles.lifeAtImage}
           style={{ objectPosition: activeItem.imagePosition }}
         />

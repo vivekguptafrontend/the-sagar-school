@@ -206,12 +206,16 @@ export default function CampusMapSection() {
       if (progress >= 0.995 && !settled) {
         settled = true;
         if (targetImage) {
-          targetImage.style.setProperty("opacity", "0", "important");
-          targetImage.style.setProperty("visibility", "hidden", "important");
+          targetImage.style.setProperty("opacity", "1", "important");
+          targetImage.style.setProperty("visibility", "visible", "important");
         }
-        floatingImage.style.position = "fixed";
-        floatingImage.style.zIndex = "9";
-        syncSettledRect();
+        floatingImage.style.opacity = "0";
+        floatingImage.style.visibility = "hidden";
+        floatingImage.style.display = "none";
+        if (syncFrame !== null) {
+          cancelAnimationFrame(syncFrame);
+          syncFrame = null;
+        }
       } else if (progress < 0.995 && settled) {
         resetFloatingImage();
       }

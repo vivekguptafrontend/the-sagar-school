@@ -28,7 +28,7 @@ export default function RecognitionSection() {
     gsap.registerPlugin(ScrollTrigger);
     let cleanupScrollListener: (() => void) | undefined;
     const context = gsap.context(() => {
-      const starts = [15, 10];
+      const starts = [8, 5];
       const targets = [3, 1];
       const counters: Array<{ value: number }> = [];
       const timeline = gsap.timeline({

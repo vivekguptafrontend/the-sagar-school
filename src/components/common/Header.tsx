@@ -84,7 +84,17 @@ export default function Header() {
           {appConst.header.enquire}
         </Link>
       </header>
-
+      <a className={styles.askButton} href="#enquire">
+        <Image
+          className={styles.askButtonIcon}
+          src="/assets/images/star.png"
+          alt=""
+          width={20}
+          height={20}
+          aria-hidden="true"
+        />
+        {appConst.header.ask}
+      </a>
       <nav
         className={`${styles.mobileNav} ${menuOpen ? styles.mobileNavOpen : ""}`}
         id="mobile-navigation"

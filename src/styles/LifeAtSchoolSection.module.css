@@ -98,6 +98,8 @@
 
 .lifeAtImage {
   object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
   animation: lifeAtImageReveal 350ms ease both;
 }
 

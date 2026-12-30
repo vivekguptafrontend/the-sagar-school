@@ -34,21 +34,21 @@ export default function FounderMessageSection() {
 
       <div className={styles.founderContent}>
         <span className={styles.openingQuote} aria-hidden="true">“</span>
-        <h2>
+        {/* <h2>
           {appConst.founderMessage.quoteLead}
           <span>{appConst.founderMessage.quoteHighlight}</span>
           {appConst.founderMessage.quoteEnd}
-        </h2>
+        </h2> */}
         <p className={styles.founderSummary}>{appConst.founderMessage.summary}</p>
         <div className={styles.founderFooter}>
           <div className={styles.founderAttribution}>
             <strong>– {appConst.founderMessage.attribution}</strong>
             <span>{appConst.founderMessage.role}</span>
           </div>
-          <a className={styles.founderAboutLink} href="/">
+          {/* <a className={styles.founderAboutLink} href="/">
             <span>{appConst.founderMessage.readFull}</span>
             <span aria-hidden="true">→</span>
-          </a>
+          </a> */}
         </div>
       </div>
     </section>

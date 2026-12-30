@@ -2,7 +2,7 @@ export const appConst = {
   school: {
     name: "The Sagar School",
     homeLabel: "The Sagar School",
-    established: "Alwar, Rajasthan · Est. 1999 · Classes IV–XI",
+    established: "TIJARA, RAJASTHAN · Est. 1999 · Classes IV–XI",
   },
   header: {
     enquire: "Enquire",
@@ -15,9 +15,10 @@ export const appConst = {
     admissionsAndFees: "Admissions & Fees",
     contact: "Contact",
     campus: "Campus",
+     ask: "Ask Sagar",
   },
   banner: {
-    monthlyEdition: "Monthly edition",
+    monthlyEdition: "SAGAR VARTA",
     monthlyEditionTitle: "Stories from The Sagar School",
     monthlyEditionDescription:
       "Discover the latest campus stories, school activities and community highlights.",
@@ -31,9 +32,9 @@ export const appConst = {
     slides: [
       {
         title: "More than a school.",
-        accent: "A world of possibilities",
+        accent: "A world of possibilities.",
         description:
-          "An Indo-European campus of red sandstone and shaded lawns, where every child is known by name, taught in small circles, and prepared for the world.",
+          "An expansive campus nestled in the Aravalli hills, where individuality is celebrated, curiosity is nurtured and every child is empowered to discover their potential.",
       },
       {
         title: "Curiosity becomes",
@@ -51,7 +52,8 @@ export const appConst = {
   },
   video: {
     label: "",
-    title: "A glimpse of life at The Sagar School",
+    title: "A glimpse of life at",
+    title1: "The Sagar School",
     description: "",
     visit: "Book a campus visit",
   },
@@ -99,6 +101,12 @@ export const appConst = {
         {
           type: "image",
           src: "/assets/images/Alumni-09.jpg",
+          alt: "Students collaborating as a group",
+          size: "wide",
+        },
+         {
+          type: "image",
+          src: "/assets/images/Alumni-17.jpeg",
           alt: "Students collaborating as a group",
           size: "wide",
         },
@@ -171,19 +179,19 @@ export const appConst = {
   },
   announcement: {
     slides: [
-      "Admissions Open for [2027–28].",
-      "Admissions Open for [2027–28].",
-      "Admissions Open for [2027–28].",
+      "Admissions Open [2027–28].",
+      "Admissions Open [2027–28].",
+      "Admissions Open [2027–28].",
     ],
     separator: ".",
     ariaLabel: "Admissions announcement",
   },
   founderMessage: {
     imageAlt: "Portrait of Dr Vidya Sagar",
-    quoteLead: "Education is not just about creating successful individuals, but ",
+    quoteLead: "Throughout my life, I have been profoundly influenced by the values and cultural heritage of India, Europe, and the Far East. The Sagar School is the realisation of my vision to merge the finest educational practices from these diverse worlds. At Sagar, every student is encouraged to become confident, inquisitive, and independent, while also embracing the virtues of excellence, discipline, and respect.",
     quoteHighlight: "nurturing responsible, compassionate",
     quoteEnd: " and independent human beings.",
-    summary:"At The Sagar School, we believe that every child holds the potential to shape a better tomorrow. Our endeavour is to create an environment where knowledge, character and values grow together, empowering young minds to discover their abilities and find their purpose.",
+    summary:"Throughout my life, I have been profoundly influenced by the values and cultural heritage of India, Europe, and the Far East. The Sagar School is the realisation of my vision to merge the finest educational practices from these diverse worlds. At Sagar, every student is encouraged to become confident, inquisitive, and independent, while also embracing the virtues of excellence, discipline, and respect.",
     attribution: "Dr Vidya Sagar",
     role: "Founder (1925–2011)",
     readFull: "Read full message",
@@ -213,8 +221,8 @@ export const appConst = {
         year: "2000s",
         heading: "A growing community",
         description:
-          "A residential learning community takes shape in Alwar.",
-        image: "/assets/images/school-campus.png",
+          "A residential learning community takes shape in Tijara.",
+        image: "/assets/images/gallery-01.png",
         imageAlt: "School campus surrounded by gardens",
       },
       {
@@ -222,7 +230,7 @@ export const appConst = {
         heading: "Expanded horizons",
         description:
           "Broadened academic, co-curricular and sporting offerings.",
-        image: "/assets/images/family-slide-1.jpg",
+        image: "/assets/images/event-04.jpeg",
         imageAlt: "Students learning together in a classroom",
       },
       {
@@ -230,7 +238,7 @@ export const appConst = {
         heading: "A new era of learning",
         description:
           "Embracing evolving educational practices, innovation and future-ready learning experiences.",
-        image: "/assets/images/family-slide-2.jpg",
+        image: "/assets/images/gallery-03.png",
         imageAlt: "Student exploring a school library",
       },
       {
@@ -238,7 +246,7 @@ export const appConst = {
         heading: "A continuing legacy",
         description:
           "A leading residential school with a strong national presence and a global outlook.",
-        image: "/assets/images/family-slide-3.jpg",
+        image: "/assets/images/Alumni-16.jpg",
         imageAlt: "Students collaborating as a group",
       },
     ],
@@ -255,13 +263,14 @@ export const appConst = {
       { src: "/assets/images/Alumni-08.jpg", alt: "Alumni community portrait" },
       { src: "/assets/images/Alumni-09.jpg", alt: "Alumni community portrait" },
       { src: "/assets/images/Alumni-10.jpg", alt: "Alumni community portrait" },
+      { src: "/assets/images/Alumni-17.jpeg", alt: "Alumni community portrait" },
     ],
   },
   family: {
     label: "The Sagar Family",
     slides: [
       {
-        src: "/assets/images/family-slide-1.jpg",
+        src: "/assets/images/family-01.png",
         alt: "Students learning together in a classroom",
         quote:
           "“The Sagar School has given our child the confidence, curiosity and values to thrive, both in school and beyond.”",
@@ -269,7 +278,7 @@ export const appConst = {
         relationship: "Parents of a Grade IX student",
       },
       {
-        src: "/assets/images/family-slide-2.jpg",
+        src: "/assets/images/family-02.jpeg",
         alt: "Student browsing books in the school library",
         quote:
           "“A welcoming community where learning and life go hand in hand.”",
@@ -277,7 +286,7 @@ export const appConst = {
         relationship: "Part of our school community",
       },
       {
-        src: "/assets/images/family-slide-3.jpg",
+        src: "/assets/images/event-04.jpeg",
         alt: "Students collaborating as a group",
         quote:
           "“Here, our child has found the confidence to explore, learn and grow.”",
@@ -319,7 +328,7 @@ export const appConst = {
   footer: {
     campusTitle: "Campus",
     address:
-      "Village Baghor, Tijara, District Alwar",
+      "Village Baghor, Tijara, District Tijara",
     state: "Rajasthan 301411",
     contactTitle: "Contact",
     life: "Life at TSS",
@@ -335,38 +344,28 @@ export const appConst = {
     eyebrow: "Upcoming event",
     slides: [
       {
-        title: "Founder's Day Celebration",
+        title: "TSS's Maiden Jaipur Cycling Expedition 2026",
         description:
-          "Join us as we celebrate 27 years of The Sagar School — a journey of learning, growth and a shared commitment to holistic education.",
-        date: "27 November 2026",
+          "As part of the Round Square 60 for 60 Adventure Challenge, Sagarians completed a 255-km cycling expedition from Neemrana to Jaipur, celebrating courage, camaraderie and endurance.",
+        date: "20th to 23rd November 2026",
         location: "The Sagar School Campus",
         action: "Read full message",
         href: "#enquire",
-        image: "/assets/images/event-01.png",
+        image: "/assets/images/event-02.jpg",
         imageAlt: "Students taking part in a school community activity",
       },
       {
-        title: "Annual Day Celebration",
+        title: "27th Founder's Day",
         description:
-          "A moment to celebrate the creativity, confidence and achievements of our school community.",
-        date: "Date to be announced",
+          "The Sagar School celebrated 27 years of learning, growth and a shared commitment to holistic education, honouring a journey of shaping young minds and inspiring future generations.",
+        date: "31 October 2026",
         location: "The Sagar School Campus",
         action: "Read full message",
         href: "#journey",
-        image: "/assets/images/event-02.png",
+        image: "/assets/images/event-04.jpeg",
         imageAlt: "Students learning together in a classroom",
       },
-      {
-        title: "Campus Open Day",
-        description:
-          "Discover our campus, meet our community and get to know life at The Sagar School.",
-        date: "Details coming soon",
-        location: "The Sagar School Campus",
-        action: "Book a campus visit",
-        href: "#enquire",
-        image: "/assets/images/event-03.png",
-        imageAlt: "The Sagar School campus surrounded by greenery",
-      },
+      
     ],
   },
   schoolGallery: {
@@ -380,31 +379,31 @@ export const appConst = {
     openImage: "Open gallery image",
     images: [
       {
-        src: "/assets/images/family-slide-1.jpg",
+        src: "/assets/images/family-01.png",
         alt: "Students learning together in a classroom",
       },
       {
-        src: "/assets/images/family-slide-2.jpg",
+        src: "/assets/images/gallery-01.png",
         alt: "Student exploring a school library",
       },
       {
-        src: "/assets/images/school-campus.png",
+        src: "/assets/images/gallery-02.png",
         alt: "The Sagar School campus surrounded by greenery",
       },
       {
-        src: "/assets/images/family-slide-3.jpg",
+        src: "/assets/images/gallery-03.png",
         alt: "Students collaborating as a group",
       },
       {
-        src: "/assets/images/alumni-portrait-1.jpg",
+        src: "/assets/images/event-02.jpg",
         alt: "Portrait of a community member",
       },
       {
-        src: "/assets/images/alumni-portrait-2.jpg",
+        src: "/assets/images/gallery-04.jpeg",
         alt: "Portrait of a community member",
       },
       {
-        src: "/assets/images/alumni-portrait-3.jpg",
+        src: "/assets/images/event-04.jpeg",
         alt: "Portrait of a community member",
       },
       {
@@ -412,11 +411,11 @@ export const appConst = {
         alt: "Aerial view of The Sagar School campus",
       },
         {
-        src: "/assets/images/alumni-portrait-5.jpg",
+        src: "/assets/images/gallery-05.jpeg",
         alt: "Alumni community portrait",
       },
       {
-        src: "/assets/images/alumni-portrait-4.jpg",
+        src: "/assets/images/family-02.jpeg",
         alt: "Portrait of a community member",
       },
     ],

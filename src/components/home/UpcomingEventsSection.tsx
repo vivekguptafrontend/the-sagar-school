@@ -13,7 +13,7 @@ export default function UpcomingEventsSection() {
   const pausedRef = useRef(false);
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const slide = eventSlides[activeIndex];
+  const slide = eventSlides[activeIndex] ?? eventSlides[0];
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -106,9 +106,9 @@ export default function UpcomingEventsSection() {
         key={slide.title}
         ref={contentRef}
       >
-        <span className={styles.upcomingEventLabel}>
+        {/* <span className={styles.upcomingEventLabel}>
           {appConst.upcomingEvents.eyebrow}
-        </span>
+        </span> */}
         <h2>{slide.title}</h2>
         <p>{slide.description}</p>
         <div className={styles.upcomingEventMeta}>
@@ -119,17 +119,17 @@ export default function UpcomingEventsSection() {
             </svg>
             {slide.date}
           </span>
-          <span>
+          {/* <span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
             {slide.location}
-          </span>
-        </div>
-        <a className={styles.upcomingEventLink} href={slide.href}>
+          </span> */}
+        </div> 
+        {/* <a className={styles.upcomingEventLink} href={slide.href}>
           {slide.action}  <span>→</span>
-        </a>
+        </a> */}
       </div>
     </section>
   );

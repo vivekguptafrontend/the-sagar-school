@@ -116,17 +116,7 @@ export default function Banner() {
         </div>
       </div>
 
-      <a className={styles.askButton} href="#enquire">
-        <Image
-          className={styles.askButtonIcon}
-          src="/assets/images/star.png"
-          alt=""
-          width={20}
-          height={20}
-          aria-hidden="true"
-        />
-        {appConst.banner.ask}
-      </a>
+     
 
       <dialog
         className={styles.monthModal}
