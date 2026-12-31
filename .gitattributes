@@ -1,3 +1,4 @@
 public/assets/images/video.MP4 filter=lfs diff=lfs merge=lfs -text
+*.MP4 filter=lfs diff=lfs merge=lfs -text
 assets/images/video-02.MP4 filter=lfs diff=lfs merge=lfs -text
 public/assets/images/video-02.mp4 filter=lfs diff=lfs merge=lfs -text
