@@ -66,7 +66,7 @@ export const appConst = {
       [
         {
           type: "image",
-          src: "/assets/images/Alumni-12.jpg",
+          src: "/assets/images/CampusMap-11.jpg",
           alt: "Students learning together in a classroom",
           size: "regular",
         },
@@ -165,7 +165,7 @@ export const appConst = {
     items: [
       {
         label: "Beyond the classroom",
-        image: "/assets/images/CampusMap-06.jpeg",
+        image: "/assets/images/CampusMap-10.jpg",
         imageAlt: "Students learning together in a classroom",
         imagePosition: "center center",
       },
@@ -183,7 +183,7 @@ export const appConst = {
       },
       {
         label: "Growing together",
-        image: "/assets/images/CampusMap-08.png",
+        image: "/assets/images/CampusMap-11.jpg",
         imageAlt: "Students learning together in a classroom",
         imagePosition: "70% center",
       },
@@ -382,7 +382,7 @@ export const appConst = {
         title: "27th Founder's Day",
         description:
           "The Sagar School celebrated 27 years of learning, growth and a shared commitment to holistic education, honouring a journey of shaping young minds and inspiring future generations.",
-        date: "31 October 2026",
+        date: "31st October 2026",
         location: "The Sagar School Campus",
         action: "Read full message",
         href: "#journey",
@@ -481,7 +481,7 @@ export const appConst = {
         title: "Sports & Recreation",
         description:
           "Open grounds and shared spaces give students room to move, play and recharge.",
-        image: "/assets/images/CampusMap-04.png",
+        image: "/assets/images/CampusMap-09.jpg",
         imageAlt: "Green grounds on The Sagar School campus",
         x: 24,
         y: 68,

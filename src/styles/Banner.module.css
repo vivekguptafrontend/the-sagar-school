@@ -376,7 +376,7 @@
   }
 
   .monthRail {
-    top: 50%;
+    top: 80%;
   }
 
   .heroContent {
@@ -384,11 +384,11 @@
   }
 
   .heroContent h1 span {
-    font-size: clamp(42px, 10vw, 68px);
+    font-size: 42px;
   }
 
   .heroContent h1 em {
-    font-size: clamp(46px, 11vw, 74px);
+    font-size: 46px;
   }
 }
 
@@ -396,6 +396,14 @@
   .hero {
     min-height: 640px;
     height: 100svh;
+  }
+  
+  .heroContent h1 span {
+    font-size: 30px;
+  }
+
+  .heroContent h1 em {
+    font-size: 34px;
   }
 
   .hero::after {
@@ -405,12 +413,10 @@
     top: 48%;
     width: calc(100% - 42px);
   }
-  .heroContent h1 span {
-    font-size: clamp(38px, 11.5vw, 54px);
-  }
+
   .heroContent h1 em {
     margin-top: 8px;
-    font-size: clamp(42px, 13vw, 62px);
+   
   }
   .heroContent p {
     max-width: 330px;
@@ -425,7 +431,7 @@
   }
 
   .actions a {
-    width: min(100%, 210px);
+    width: min(100%, 240px);
   }
 
 
