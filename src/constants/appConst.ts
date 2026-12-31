@@ -86,7 +86,7 @@ export const appConst = {
            {
           type: "stat",
           value: "1:8",
-          label: "Teacher to students.",
+          label: "Teacher–Student Ratio",
           description: "",
           size: "regular",
         },
@@ -177,7 +177,7 @@ export const appConst = {
       },
       {
         label: "A place to call home",
-        image: "/assets/images/CampusMap-05.png",
+        image: "/assets/images/CampusMap-05.jpg",
         imageAlt: "The Sagar School campus surrounded by greenery",
         imagePosition: "center center",
       },
@@ -203,9 +203,9 @@ export const appConst = {
   },
   announcement: {
     slides: [
-      "Admissions Open [2027–28].",
-      "Admissions Open [2027–28].",
-      "Admissions Open [2027–28].",
+      "Admissions Open 2027–28",
+      "Admissions Open 2027–28",
+      "Admissions Open 2027–28",
     ],
     separator: ".",
     ariaLabel: "Admissions announcement",
@@ -223,7 +223,7 @@ export const appConst = {
   },
   recognition: {
     label: "School rankings",
-    titleLineOne: "A school",
+    titleLineOne: "A School",
     titleLineTwo: "Recognised",
     titleLineThree: "for Excellence",
     indiaRankAlt: "Ranked number one in India",

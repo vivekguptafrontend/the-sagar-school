@@ -76,7 +76,7 @@ export default function VideoSection() {
         preload="metadata"
         aria-hidden="true"
       >
-        <source src="/assets/images/video.MP4" type="video/mp4" />
+        <source src="/assets/images/video-02.MP4" type="video/mp4" />
       </video>
       <div className={styles.videoContent} ref={contentRef}>
         <h2 id="school-video-title">{appConst.video.title} <span>{appConst.video.title1}</span></h2>
